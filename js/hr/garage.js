@@ -14,9 +14,10 @@ const show = async (fresh) => {
   if (fresh || !car) { old = null; sweep = 9; swap = 1; spin = 5; yaw = -1.75; } else { old = car; sweep = -2.7; }
   car = next;
 };
-const fill = () => { chips.replaceChildren(...bodies[body].colours.map((c, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', c.name); b.style.setProperty('--a', c.main); b.style.setProperty('--b', c.accent); b.addEventListener('click', () => { chosen[body] = i; show(false); }); return b; })); show(true); };
+const lay = () => { chips.replaceChildren(...bodies[body].colours.map((c, i) => { const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', c.name); b.style.setProperty('--a', c.main); b.style.setProperty('--b', c.accent); b.addEventListener('click', () => { chosen[body] = i; show(false); }); return b; })); paint.textContent = bodies[body].colours[chosen[body]].name; about.textContent = bodies[body].about; };
+const fill = () => { lay(); show(true); };
 tabs.append(...bodies.map((x, i) => { const b = document.createElement('button'), k = document.createElement('span'); b.type = 'button'; b.textContent = x.name + ' '; k.lang = 'ja'; k.textContent = x.kanji; b.append(k); b.addEventListener('click', () => { if (i !== body) { body = i; fill(); } }); return b; }));
-let started = false; room.addEventListener('enter', () => { if (!started) { started = true; fill(); } });
+lay(); let started = false; room.addEventListener('enter', () => { if (!started) { started = true; fill(); } });
 let from = 0; canvas.addEventListener('pointerdown', (e) => { held = true; from = e.clientX; canvas.setPointerCapture(e.pointerId); });
 canvas.addEventListener('pointermove', (e) => { if (!held) return; const d = (e.clientX - from) * 0.009; from = e.clientX; yaw += d; spin = d * 60; }); ['pointerup', 'pointercancel'].forEach((n) => canvas.addEventListener(n, () => { held = false; }));
 canvas.addEventListener('keydown', (e) => { const d = { ArrowLeft: -1, ArrowRight: 1 }[e.key]; if (d) { e.preventDefault(); spin = d * 3; } });
