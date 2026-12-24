@@ -81,9 +81,7 @@ button, input, select, textarea { font: inherit; }
 .page-focus, .world-focus { --color-paper: var(--es-walnut); --color-paper-2: var(--es-mocha); --color-paper-3: var(--es-card); --color-ink: var(--es-ink); --color-ink-2: var(--es-ink-2); --color-muted: var(--es-muted); --color-rule: var(--es-rule); --color-accent: var(--es-sage); --color-accent-ink: var(--es-sage-ink); --color-focus: var(--es-focus); --font-head: var(--font-body); }
 .page-lantern, .world-lantern { --color-paper: var(--ll-paper); --color-paper-2: var(--ll-paper-2); --color-paper-3: var(--ll-paper-3); --color-ink: var(--ll-ink); --color-ink-2: var(--ll-ink-2); --color-muted: var(--ll-muted); --color-rule: var(--ll-rule); --color-accent: var(--ll-amber); --color-accent-ink: var(--ll-amber-ink); --color-focus: var(--ll-focus); --font-head: var(--font-serif); }
 /* Hover Racer's panel is the light one: cherry forest pink */
-.world-racer { --color-paper: #f7dfe4; --color-paper-2: #f0ccd5; --color-paper-3: #e8b9c6; --color-ink: #3a1422; --color-ink-2: #55283a; --color-muted: #6d3f50; --color-rule: #dba9b8; --color-accent: #b3174f; --color-focus: #b3174f; }
-.world-racer .btn--get { color: #fff; }
-.world-racer, .world-pips, .world-focus, .world-lantern { background: var(--color-paper); color: var(--color-ink); }
+.world-pips, .world-focus, .world-lantern { background: var(--color-paper); color: var(--color-ink); }
 
 /* ---------- shared chrome ---------- */
 .skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
@@ -188,8 +186,6 @@ html[data-os="android"] .not-android { display: none; }
 .feature h2 a { text-decoration: none; }
 .feature h2 a:hover { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; }
 .world-pips.feature h2 { color: var(--color-accent); }
-.world-racer.feature h2 { font: italic 800 calc(var(--text-display) * 1.25)/0.85 'Saira', 'Arial Narrow', sans-serif; font-stretch: 50%; }
-.world-racer .media-pips img { image-rendering: auto; }
 .world-focus.feature h2 { letter-spacing: -0.045em; }
 .feature__desc { margin-top: var(--space-md); max-width: 32ch; font-size: var(--text-xl); line-height: 1.35; }
 .feature__facts { margin: var(--space-lg) 0 0; padding: 0; list-style: none; display: grid; gap: var(--space-xs); color: var(--color-ink-2); }
@@ -674,12 +670,96 @@ html:not(.js) .ll-stage, html:not(.js) .ll-help { display: none; }
   .footer__note { margin-top: var(--space-lg); }
 }
 
+/* Hover Racer's panel: footage, lettering, a live car and petals, one in front of the other */
+.racer-panel { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; isolation: isolate; background: #3a1422; color: #fff; display: grid; --color-focus: #fff; }
+.racer-panel__film, .racer-panel__car, .racer-panel__weather { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.racer-panel__film video { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.06); will-change: transform; }
+.racer-panel__film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(82deg, rgb(58 20 34 / .92), rgb(58 20 34 / .45) 45%, transparent 66%), linear-gradient(to top, rgb(58 20 34 / .7), transparent 40%); }
+.racer-panel__kanji { position: absolute; right: -2vw; top: 4vh; margin: 0; max-width: none; font: 900 min(27vw, 46vh)/1 "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif; white-space: nowrap; color: transparent; -webkit-text-stroke: 2px rgb(255 255 255 / .5); }
+.racer-panel__in { position: relative; align-self: end; width: 100%; padding-block: 5rem clamp(2.5rem, 7vh, 5rem); }
+.racer-panel .feature__kind { color: #fff; margin: 0 0 .75rem; }
+.racer-panel h2 { margin: 0; font: italic 800 min(17vw, 34vh)/.8 "Saira", "Arial Narrow", sans-serif; font-stretch: 50%; letter-spacing: -.01em; width: max-content; max-width: 100%; }
+.racer-panel h2 a { color: #fff; text-decoration: none; } .racer-panel h2 a::after { content: ""; position: absolute; inset: 0 0 -100vh; }
+.racer-panel__desc { max-width: 38ch; margin: 1.5rem 0 1.75rem; font: 400 1.25rem/1.45 var(--font-body); color: #fff; }
+.racer-panel__go { display: flex; flex-wrap: wrap; gap: 14px; position: relative; z-index: 2; width: max-content; max-width: 100%; }
+.racer-btn { display: inline-flex; align-items: center; gap: .6em; min-height: 58px; padding: .4rem 2rem; background: #ff6f9f; color: #2b0914; font: italic 800 1.3125rem "Saira", "Arial Narrow", sans-serif; font-stretch: 70%; text-decoration: none; clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); transition: background-color .2s, transform .15s; }
+.racer-btn.is-quiet { background: #fff; color: #3a1422; } .racer-btn span { font-weight: 500; } .racer-btn:hover { background: #ffd1de; } .racer-btn:active { transform: translateY(2px); } .racer-btn:focus-visible { outline: 0; text-decoration: underline; text-decoration-thickness: 3px; }
+@media (max-width: 60rem) { .racer-panel h2 { font-size: min(34vw, 21vh); width: min-content; } .racer-panel__kanji { font-size: 44vw; } .racer-panel__in { padding-bottom: 5.25rem; } .racer-panel__film::after { background: linear-gradient(to top, rgb(58 20 34 / .96) 42%, rgb(58 20 34 / .5) 72%, transparent); } .racer-btn { width: 100%; justify-content: center; } .racer-panel__go { width: 100%; } }
+
+/* Opening the game's page from here: the picture grows and the name moves into its place */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .racer-panel__film, .hr-hero__film { view-transition-name: racer-film; } .racer-panel h2, .page-racer h1 { view-transition-name: racer-name; }
+  ::view-transition-group(racer-film), ::view-transition-group(racer-name) { animation-duration: .7s; animation-timing-function: cubic-bezier(.3, .8, .2, 1); }
+  ::view-transition-group(racer-name) { z-index: 2; } ::view-transition-old(racer-film), ::view-transition-new(racer-film) { height: 100%; object-fit: cover; }
+}
+
+/* ---------- the home page in layers ---------- */
+.page-home { overflow-x: clip; }
+.still { position: fixed; right: 1rem; bottom: 1rem; z-index: 40; min-height: 44px; padding: 0 1rem; border: 0; background: rgb(8 8 18 / .78); color: #fff; font: 600 .9375rem var(--font-body); cursor: pointer; border-radius: var(--radius-card); } .still:hover { background: #fff; color: #0a0b16; }
+.page-home .intro { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; background: #0d1a10; }
+.intro__nav { position: relative; z-index: 3; } .intro__nav .nav, .intro__nav .nav a { color: #fff; }
+.intro__strips { position: absolute; inset: 0 -9vw; display: flex; gap: 10px; }
+.intro__strips::after { content: ""; position: absolute; inset: 0 0 auto; height: 130px; background: linear-gradient(rgb(6 10 8 / .8), transparent); pointer-events: none; }
+.strip { position: relative; flex: 1 1 0; overflow: hidden; transform: skewX(-9deg); transition: flex-grow .6s cubic-bezier(.2, .8, .2, 1); text-decoration: none; }
+.strip img, .strip video { position: absolute; top: -4%; left: -32%; width: 164%; height: 108%; max-width: none; object-fit: cover; transform: skewX(9deg) translate3d(calc(var(--px, 0) * -34px), calc(var(--py, 0) * -20px), 0) scale(1.04); transition: filter .4s; }
+.strip--pips img { image-rendering: pixelated; object-position: 42% 50%; } .strip--focus { background: #2a211a; } .strip--focus img { object-position: 50% 0; } .strip--lantern img { object-position: 38% 50%; }
+.strip span { position: absolute; left: 0; right: 0; top: 50%; transform: skewX(9deg); text-align: center; color: #fff; font: 700 clamp(1.25rem, 2.4vw, 2.5rem)/1 var(--font-head); text-shadow: 0 2px 18px rgb(0 0 0 / .8); opacity: 0; transition: opacity .3s; }
+.strip--racer span { font: italic 800 clamp(1.75rem, 3.6vw, 3.75rem)/1 "Saira", sans-serif; font-stretch: 50%; } .strip--pips span { font-family: var(--font-outlier); } .strip--focus span { font-family: var(--font-body); } .strip--lantern span { font-family: var(--font-serif); }
+.strip:hover, .strip:focus-visible { flex-grow: 1.9; } .strip:hover span, .strip:focus-visible span { opacity: 1; } .strip:hover :is(img, video), .strip:focus-visible :is(img, video) { filter: brightness(.7); } .strip:focus-visible { outline: 4px solid #fff; outline-offset: -8px; }
+@media (hover: none) { .strip span { opacity: 1; } }
+.intro__band { position: absolute; inset: auto 0 0; padding-top: 5vw; background: var(--color-field); clip-path: polygon(0 5vw, 100% 0, 100% 100%, 0 100%); }
+.page-home .intro__body { padding-block: clamp(.75rem, 2.5vh, 1.75rem) clamp(1.5rem, 5vh, 3rem); gap: var(--space-md); } .page-home .intro__line { max-width: 62ch; }
+@media (prefers-reduced-motion: no-preference) {
+  .strip { animation: strip-in .8s calc(var(--i, 0) * 90ms) cubic-bezier(.1, .8, .2, 1) backwards; } .strip:nth-child(2) { --i: 1; --from: 105%; } .strip:nth-child(3) { --i: 2; } .strip:nth-child(4) { --i: 3; --from: 105%; }
+  @keyframes strip-in { from { transform: skewX(-9deg) translateY(var(--from, -105%)); } }
+  .intro__band { animation: band-in .8s .3s cubic-bezier(.1, .8, .2, 1) backwards; } @keyframes band-in { from { transform: translateY(100%); } }
+}
+/* every project is a full screen that slides over the one before it, along a leaning edge */
+.page-home #projects > section { position: sticky; top: var(--stick, 0px); min-height: 100vh; min-height: 100svh; }
+.page-home #projects > section + section { margin-top: -5vw; clip-path: polygon(0 5vw, 100% 0, 100% 100%, 0 100%); }
+.page-home #projects > section::after { content: ""; position: absolute; inset: 0; background: #000; opacity: calc(var(--cover, 0) * .7); pointer-events: none; z-index: 5; }
+.page-home .about-band { position: relative; z-index: 1; margin-top: -5vw; padding-top: calc(5vw + var(--section-gap-s)); clip-path: polygon(0 5vw, 100% 0, 100% 100%, 0 100%); }
+.scene { position: relative; overflow: hidden; display: grid; align-items: center; padding-block: calc(5vw + 1.5rem) 3rem; }
+.scene > .wrap { position: relative; z-index: 2; width: 100%; } .scene .feature__in { display: block; } .scene .feature__text { max-width: 33rem; }
+.scene__back { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene h2 { font-size: clamp(3.25rem, 7.4vw, 7.5rem) !important; }
+.pips-rooms img { position: absolute; inset: -3%; width: 106%; height: 106%; max-width: none; object-fit: cover; image-rendering: pixelated; clip-path: inset(0 0 0 100%); transform: translate3d(calc(var(--px, 0) * -24px), calc(var(--py, 0) * -14px), 0); }
+.pips-rooms img.is-on { clip-path: inset(0); z-index: 1; animation: room-in .9s steps(12); } .pips-rooms img.was-on { clip-path: inset(0); }
+@keyframes room-in { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+.pips-rooms::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(88deg, color-mix(in srgb, var(--pp-paper) 97%, transparent) 26%, color-mix(in srgb, var(--pp-paper) 55%, transparent) 50%, transparent 70%); }
+.pips-kings { position: absolute; right: 9vw; bottom: 7vh; width: 38vw; height: 72vh; z-index: 1; transform: translate3d(calc(var(--px, 0) * 40px), calc(var(--py, 0) * 20px), 0); }
+.pips-kings img { position: absolute; inset: 0; margin: auto auto 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; image-rendering: pixelated; opacity: 0; transform: translateY(40%); filter: drop-shadow(0 24px 0 rgb(0 0 0 / .35)); }
+.pips-kings img.is-on { opacity: 1; transform: none; transition: transform .6s .45s steps(7), opacity 0s .45s; animation: king 1.1s 1.1s steps(3) infinite alternate; } @keyframes king { to { transform: translateY(-3%); } }
+.world-focus.scene { background: radial-gradient(80% 90% at 74% 40%, #57412f, var(--es-walnut) 70%); }
+.focus-clock { position: absolute; right: -3vw; top: 50%; margin: 0; max-width: none; translate: 0 -54%; font: 200 min(44vw, 92vh)/1 var(--font-body); letter-spacing: -.07em; font-variant-numeric: tabular-nums; color: var(--es-sage); opacity: .3; white-space: nowrap; transform: translate3d(calc(var(--px, 0) * -40px), 0, 0); }
+.focus-phones { position: absolute; inset: 0; } .focus-phones img { position: absolute; height: 74vh; width: auto; border-radius: 34px; box-shadow: 0 0 0 7px #0f0b08, 0 0 0 8px #6a5747, 0 50px 90px rgb(0 0 0 / .55); will-change: transform; }
+.focus-phones img:nth-child(1) { right: 4vw; top: 7vh; height: 50vh; filter: brightness(.6); } .focus-phones img:nth-child(2) { right: 34vw; top: 34vh; height: 56vh; filter: brightness(.75); } .focus-phones img:nth-child(3) { right: 7vw; top: 52vh; height: 60vh; filter: brightness(.85); } .focus-phones img:nth-child(4) { right: 19vw; top: 14vh; }
+.lantern-wall { background: #050408 url("img/ll/ll-sanctuary.jpg") 70% 50% / cover; opacity: .34; } .world-lantern.scene { background: #050408; }
+.lantern-light { --lx: 68%; --ly: 48%; --lr: 38vh; -webkit-mask-image: radial-gradient(circle at var(--lx) var(--ly), #000 0, rgb(0 0 0 / .85) calc(var(--lr) * .55), transparent var(--lr)); mask-image: radial-gradient(circle at var(--lx) var(--ly), #000 0, rgb(0 0 0 / .85) calc(var(--lr) * .55), transparent var(--lr)); }
+.lantern-light img { position: absolute; right: -12vw; top: 50%; width: 104vw; max-width: none; height: auto; translate: 0 -50%; filter: brightness(1.55) saturate(1.15); } .lantern-light::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at var(--lx) var(--ly), rgb(255 190 90 / .38), transparent calc(var(--lr) * .8)); mix-blend-mode: screen; }
+.world-lantern .feature__text { position: relative; } .world-lantern .feature__text::before { content: ""; position: absolute; inset: -8vh -9vw -8vh -30vw; z-index: -1; background: linear-gradient(90deg, #050408 72%, transparent); }
+.is-still .pips-kings img { animation-play-state: paused; }
+@media (max-width: 60rem) {
+  .page-home .intro__line { max-width: none; } .page-home .intro h1 { white-space: normal; font-size: 17vw; } .strip { flex-basis: 0; } .intro__strips { inset-inline: -14vw; }
+  .scene { align-items: end; padding-block: 46vh 5.5rem; } .scene .feature__text { max-width: none; } .scene .feature__facts, .scene .feature__note { display: none; }
+  .pips-rooms::after { background: linear-gradient(to top, var(--pp-paper) 42%, transparent 78%); } .pips-rooms img { height: 62%; bottom: auto; } .pips-kings { inset: 11vh 0 auto; width: 100%; height: 34vh; }
+  .focus-phones img { height: 40vh !important; border-radius: 20px; } .focus-phones img:nth-child(1) { right: -8vw; } .focus-phones img:nth-child(2) { right: 62vw; top: 12vh; } .focus-phones img:nth-child(3) { display: none; } .focus-phones img:nth-child(4) { right: 27vw; top: 9vh; } .world-focus .feature__text::before { content: ""; position: absolute; inset: 44vh 0 0; z-index: -1; background: linear-gradient(to top, var(--es-walnut) 78%, transparent); } .focus-clock { top: 24vh; }
+  .lantern-light { --ly: 26%; --lx: 55%; --lr: 27vh; } .lantern-light img { width: 230vw; right: -60vw; top: 27%; } .world-lantern .feature__text::before { inset: -4vh -30vw -20vh; background: linear-gradient(to top, #050408 80%, transparent); }
+}
+
 </style>
 </head>
 <body class="page-home">
 <a class="skip" href="#main">Skip to content</a>
 <header class="intro">
-  <div class="wrap">
+  <div class="intro__strips">
+    <a class="strip strip--racer" href="#racer" aria-label="Hover Racer"><video data-film="show-sakura" muted loop playsinline preload="none" poster="img/hr/film/show-sakura.jpg" tabindex="-1" aria-hidden="true"></video><span>Hover Racer</span></a>
+    <a class="strip strip--pips" href="#pips" aria-label="Pips &amp; Peril"><img src="img/pips-title.png" width="640" height="360" alt=""><span>Pips &amp; Peril</span></a>
+    <a class="strip strip--focus" href="#focus" aria-label="Focus Home"><img src="img/fh/focus-mode.png" width="540" height="1080" alt=""><span>Focus Home</span></a>
+    <a class="strip strip--lantern" href="#lantern" aria-label="Last Lantern"><img src="img/ll/ll-flare.jpg" width="1280" height="720" alt=""><span>Last Lantern</span></a>
+  </div>
+  <div class="wrap intro__nav">
     <div class="nav">
   <a class="wordmark" href="index.html" aria-label="Tyler Wedderburn, home" aria-current="page">Tyler Wedderburn</a>
   <nav aria-label="Pages"><ul class="nav__links">
@@ -691,40 +771,38 @@ html:not(.js) .ll-stage, html:not(.js) .ll-help { display: none; }
   </ul></nav>
   <a class="nav__mail" href="mailto:T1D0@pm.me">T1D0@pm.me</a>
 </div>
-    <div class="intro__body">
+  </div>
+  <div class="intro__band">
+    <div class="wrap intro__body">
       <h1 id="name">Tyler Wedderburn</h1>
       <p class="intro__line">I’m a military cook in Manitoba. Off shift, I build games and Android apps. Three are out now, all free to download.</p>
     </div>
   </div>
 </header>
+<button type="button" class="still" data-pause>Pause motion</button>
 <main id="main">
   <div id="projects">
-    <section class="feature world-racer" id="racer" aria-labelledby="f-racer">
-      <div class="wrap feature__in">
-        <div class="feature__text">
-          <p class="feature__kind">Game · Windows</p>
-          <h2 id="f-racer"><a href="hover-racer.html">Hover Racer</a></h2>
-          <p class="feature__desc">An anti-gravity racing game. Twelve cars, three laps, and five tracks from Shibuya at night to the sea floor.</p>
-          <ul class="feature__facts">
-            <li>Five cars with 61 paint jobs</li>
-            <li>Split screen for two, LAN races for eight</li>
-            <li>Ray-traced reflections</li>
-          </ul>
-          <div class="actions" role="group" aria-label="Download Hover Racer 1.0.0">
-            <a class="btn btn--get" href="https://github.com/Twedderburn/Hover-Racer/releases/latest/download/HoverRacer-Windows.zip">Windows <span>314 MB</span></a>
-          </div>
-          <p class="feature__note">Version 1.0.0. The button downloads straight from GitHub.</p>
-          <a class="more" href="hover-racer.html">See the tracks and cars</a>
+    <section class="racer-panel" id="racer" aria-labelledby="f-racer">
+      <div class="racer-panel__film"><video data-film="fly-sakura" muted loop playsinline preload="none" poster="img/hr/film/fly-sakura.jpg" tabindex="-1" aria-hidden="true"></video></div>
+      <p class="racer-panel__kanji" lang="ja" aria-hidden="true">桜の森</p>
+      <canvas class="racer-panel__car" data-panel-car aria-hidden="true"></canvas>
+      <canvas class="racer-panel__weather" data-panel-weather aria-hidden="true"></canvas>
+      <div class="wrap racer-panel__in">
+        <p class="feature__kind">Game · Windows</p>
+        <h2 id="f-racer"><a href="hover-racer.html">Hover Racer</a></h2>
+        <p class="racer-panel__desc">An anti-gravity racing game. Five tracks, five cars in 61 paint jobs, split screen for two and LAN races for eight.</p>
+        <div class="racer-panel__go" role="group" aria-label="Hover Racer">
+          <a class="racer-btn" href="hover-racer.html">See the tracks and cars</a>
+          <a class="racer-btn is-quiet" href="https://github.com/Twedderburn/Hover-Racer/releases/latest/download/HoverRacer-Windows.zip">Download for Windows <span>314 MB</span></a>
         </div>
-        <a class="feature__media media-pips" href="hover-racer.html" aria-label="Hover Racer: see the tracks and cars">
-          <img src="img/hr/sakura.jpg" width="1920" height="1080" alt="Racing through the cherry forest" fetchpriority="high">
-          <img src="img/hr/shibuya.jpg" width="1920" height="1080" alt="Racing through Shibuya at night" loading="lazy">
-          <img src="img/hr/undersea.jpg" width="1920" height="1080" alt="Racing on the sea floor past a sunken shrine gate" loading="lazy">
-        </a>
       </div>
     </section>
 
-    <section class="feature world-pips" id="pips" aria-labelledby="f-pips">
+    <section class="feature world-pips scene" id="pips" aria-labelledby="f-pips">
+      <div class="scene__back pips-rooms" aria-hidden="true">
+        <img src="img/pips-title.png" width="640" height="360" alt=""><img src="img/bg_cards.png" width="640" height="360" alt="" loading="lazy"><img src="img/bg_coins.png" width="640" height="360" alt="" loading="lazy"><img src="img/bg_jacks.png" width="640" height="360" alt="" loading="lazy">
+      </div>
+      <div class="pips-kings" aria-hidden="true"><img src="img/card_king.png" width="77" height="112" alt=""><img src="img/coin_king.png" width="115" height="103" alt=""><img src="img/jack_king.png" width="93" height="120" alt=""></div>
       <div class="wrap feature__in">
         <div class="feature__text">
           <p class="feature__kind">Game · Android, Windows, Steam Deck</p>
@@ -743,15 +821,14 @@ html:not(.js) .ll-stage, html:not(.js) .ll-help { display: none; }
           <p class="feature__note">Version 1.0.0. The buttons download straight from GitHub.</p>
           <a class="more" href="pips-and-peril.html">See how it plays</a>
         </div>
-        <a class="feature__media media-pips" href="pips-and-peril.html" aria-label="Pips &amp; Peril: see how it plays">
-          <img src="img/pips-title.png" width="640" height="360" alt="Pips &amp; Peril title art: four heroes on a ridge facing three castles" fetchpriority="high">
-          <img src="img/shots/treasury-roll.png" width="640" height="360" alt="Gameplay: a roll of 17 against three living coins in the Coin Treasury" loading="lazy">
-          <img src="img/shots/cards-stack.png" width="640" height="360" alt="Gameplay: two cards stack into a king in the House of Cards" loading="lazy">
-        </a>
       </div>
     </section>
 
-    <section class="feature feature--flip world-focus" id="focus" aria-labelledby="f-focus">
+    <section class="feature world-focus scene" id="focus" aria-labelledby="f-focus">
+      <p class="focus-clock" data-clock aria-hidden="true">3:58</p>
+      <div class="focus-phones" aria-hidden="true">
+        <img src="img/fh/drawer.png" width="540" height="1080" alt="" loading="lazy"><img src="img/fh/home-walnut.png" width="540" height="1080" alt="" loading="lazy"><img src="img/fh/colours.png" width="540" height="1080" alt="" loading="lazy"><img src="img/fh/focus-mode.png" width="540" height="1080" alt="" loading="lazy">
+      </div>
       <div class="wrap feature__in">
         <div class="feature__text">
           <p class="feature__kind">App · Android 10 and later</p>
@@ -768,15 +845,13 @@ html:not(.js) .ll-stage, html:not(.js) .ll-help { display: none; }
           <p class="feature__note">Public release 1.6, straight from GitHub. <span class="not-android">It only runs on Android, so open this page on your phone to install it.</span></p>
           <a class="more" href="focus-home.html">See how a day goes</a>
         </div>
-        <a class="feature__media media-focus" href="focus-home.html" aria-label="Focus Home: see how a day goes">
-          <img src="img/fh/focus-mode.png" width="540" height="1080" alt="Focus mode: the clock, today's focus time and the favorites" loading="lazy">
-          <img src="img/fh/home-walnut.png" width="540" height="1080" alt="The home screen in Walnut with the Sage accent" loading="lazy">
-          <img src="img/fh/drawer.png" width="540" height="1080" alt="The All apps drawer with a search box" loading="lazy">
-        </a>
       </div>
     </section>
 
-    <section class="feature world-lantern" id="lantern" aria-labelledby="f-lantern">
+    <section class="feature world-lantern scene" id="lantern" aria-labelledby="f-lantern">
+      <div class="scene__back lantern-wall" aria-hidden="true"></div>
+      <div class="scene__back lantern-light" aria-hidden="true"><img src="img/ll/ll-battle.jpg" width="1280" height="720" alt="" loading="lazy"></div>
+      <canvas class="scene__back" data-embers aria-hidden="true"></canvas>
       <div class="wrap feature__in">
         <div class="feature__text">
           <p class="feature__kind">Game · In development</p>
@@ -793,11 +868,6 @@ html:not(.js) .ll-stage, html:not(.js) .ll-help { display: none; }
           <p class="feature__note">Still being built. There is no download yet, and the page grows as the game does.</p>
           <a class="more" href="last-lantern.html">See how the light works</a>
         </div>
-        <a class="feature__media media-pips" href="last-lantern.html" aria-label="Last Lantern: see how the light works">
-          <img src="img/ll/ll-battle.jpg" width="1280" height="720" alt="A battle: the lantern’s circle of light around the lamplighter, with Creepers at its edge" loading="lazy">
-          <img src="img/ll/ll-flare.jpg" width="1280" height="720" alt="Aiming a Flare, a cone of light, at a pack of Creepers" loading="lazy">
-          <img src="img/ll/ll-smolder.jpg" width="1280" height="720" alt="The lamp at 0 Flame: an ember, and only eyes in the dark" loading="lazy">
-        </a>
       </div>
     </section>
   </div>
@@ -931,5 +1001,7 @@ html:not(.js) .ll-stage, html:not(.js) .ll-help { display: none; }
 </script>
 <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
 document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
+<script src="js/hover-racer-data.js"></script>
+<script type="module" src="js/hr/home.js"></script>
 </body>
 </html>
