@@ -186,7 +186,7 @@ ${css}${meta('css') ? '\n' + read(meta('css')) : ''}
   const content = `<a class="skip" href="#main">Skip to content</a>
 ${body.trim()}
 ${footer}
-${scripts}${meta('js') ? `\n<script src="${meta('js').replace('.js', '-data.js')}"></script>\n<script src="${meta('js')}"></script>` : ''}`;
+${scripts}${meta('js') ? `\n<script src="js/hover-racer-data.js"></script>\n<script type="module" src="${meta('js')}"></script>` : ''}`;
   const skeletonless = artifact && p.file === 'index.html';
   const html = skeletonless
     ? `${head}\n<script>document.body.classList.add('${bodyClass}');</script>\n${content}\n`

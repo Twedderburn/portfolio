@@ -81,9 +81,7 @@ button, input, select, textarea { font: inherit; }
 .page-focus, .world-focus { --color-paper: var(--es-walnut); --color-paper-2: var(--es-mocha); --color-paper-3: var(--es-card); --color-ink: var(--es-ink); --color-ink-2: var(--es-ink-2); --color-muted: var(--es-muted); --color-rule: var(--es-rule); --color-accent: var(--es-sage); --color-accent-ink: var(--es-sage-ink); --color-focus: var(--es-focus); --font-head: var(--font-body); }
 .page-lantern, .world-lantern { --color-paper: var(--ll-paper); --color-paper-2: var(--ll-paper-2); --color-paper-3: var(--ll-paper-3); --color-ink: var(--ll-ink); --color-ink-2: var(--ll-ink-2); --color-muted: var(--ll-muted); --color-rule: var(--ll-rule); --color-accent: var(--ll-amber); --color-accent-ink: var(--ll-amber-ink); --color-focus: var(--ll-focus); --font-head: var(--font-serif); }
 /* Hover Racer's panel is the light one: cherry forest pink */
-.world-racer { --color-paper: #f7dfe4; --color-paper-2: #f0ccd5; --color-paper-3: #e8b9c6; --color-ink: #3a1422; --color-ink-2: #55283a; --color-muted: #6d3f50; --color-rule: #dba9b8; --color-accent: #b3174f; --color-focus: #b3174f; }
-.world-racer .btn--get { color: #fff; }
-.world-racer, .world-pips, .world-focus, .world-lantern { background: var(--color-paper); color: var(--color-ink); }
+.world-pips, .world-focus, .world-lantern { background: var(--color-paper); color: var(--color-ink); }
 
 /* ---------- shared chrome ---------- */
 .skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
@@ -188,8 +186,6 @@ html[data-os="android"] .not-android { display: none; }
 .feature h2 a { text-decoration: none; }
 .feature h2 a:hover { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; }
 .world-pips.feature h2 { color: var(--color-accent); }
-.world-racer.feature h2 { font: italic 800 calc(var(--text-display) * 1.25)/0.85 'Saira', 'Arial Narrow', sans-serif; font-stretch: 50%; }
-.world-racer .media-pips img { image-rendering: auto; }
 .world-focus.feature h2 { letter-spacing: -0.045em; }
 .feature__desc { margin-top: var(--space-md); max-width: 32ch; font-size: var(--text-xl); line-height: 1.35; }
 .feature__facts { margin: var(--space-lg) 0 0; padding: 0; list-style: none; display: grid; gap: var(--space-xs); color: var(--color-ink-2); }
@@ -674,127 +670,274 @@ html:not(.js) .ll-stage, html:not(.js) .ll-help { display: none; }
   .footer__note { margin-top: var(--space-lg); }
 }
 
-/* Hover Racer. The page takes the colours of the chosen track. */
-html:has(.page-racer) { scroll-padding-top: 0; }
-.page-racer {
-  --hr-paper: #f7dfe4; --hr-ink: #3a1422; --hr-hot: #b3174f; --hr-on: #fff;
-  --hr-face: 'Saira', 'Arial Narrow', sans-serif; --slant: 11deg;
-  --color-paper: var(--hr-paper); --color-ink: var(--hr-ink);
-  background: var(--hr-paper); color: var(--hr-ink); font-family: var(--hr-face); font-stretch: 88%;
-  transition: background-color .18s, color .18s; overflow-x: clip;
-}
-.page-racer[data-track="shibuya"] { --hr-paper: #14152e; --hr-ink: #eceefe; --hr-hot: #ff5c9e; --hr-on: #14152e; }
-.page-racer[data-track="undersea"] { --hr-paper: #b5e0df; --hr-ink: #06303b; --hr-hot: #0a5a70; --hr-on: #fff; }
-.page-racer[data-track="warehouse"] { --hr-paper: #f3d79f; --hr-ink: #2f1c08; --hr-hot: #9c3800; --hr-on: #fff; }
-.page-racer[data-track="satoyama"] { --hr-paper: #dde7bb; --hr-ink: #1f2d12; --hr-hot: #3d6010; --hr-on: #fff; }
-.page-racer h1, .page-racer h2 { font-family: var(--hr-face); font-stretch: 50%; font-style: italic; font-weight: 800; letter-spacing: -.01em; text-wrap: balance; color: inherit; margin: 0; }
-.page-racer h1 { font-size: clamp(5rem, 15.5vw, 16rem); line-height: .8; }
-.page-racer h2 { font-size: clamp(2.75rem, 6vw, 6rem); line-height: .92; }
-.page-racer p { max-width: 46ch; font-size: 1.125rem; line-height: 1.5; margin: 0; }
-.page-racer section { scroll-margin-top: 0; }
-.hr-wrap { max-width: 1520px; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 4rem); }
-.hr-top .nav, .hr-top .nav a { color: inherit; }
-.page-racer :focus-visible { outline: 3px solid var(--hr-hot); outline-offset: 3px; }
+/* Hover Racer's panel: footage, lettering, a live car and petals, one in front of the other */
+.racer-panel { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; isolation: isolate; background: #3a1422; color: #fff; display: grid; --color-focus: #fff; }
+.racer-panel__film, .racer-panel__car, .racer-panel__weather { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.racer-panel__film video { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.06); will-change: transform; }
+.racer-panel__film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(82deg, rgb(58 20 34 / .92), rgb(58 20 34 / .45) 45%, transparent 66%), linear-gradient(to top, rgb(58 20 34 / .7), transparent 40%); }
+.racer-panel__kanji { position: absolute; right: -2vw; top: 4vh; margin: 0; max-width: none; font: 900 min(27vw, 46vh)/1 "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif; white-space: nowrap; color: transparent; -webkit-text-stroke: 2px rgb(255 255 255 / .5); }
+.racer-panel__in { position: relative; align-self: end; width: 100%; padding-block: 5rem clamp(2.5rem, 7vh, 5rem); }
+.racer-panel .feature__kind { color: #fff; margin: 0 0 .75rem; }
+.racer-panel h2 { margin: 0; font: italic 800 min(17vw, 34vh)/.8 "Saira", "Arial Narrow", sans-serif; font-stretch: 50%; letter-spacing: -.01em; width: max-content; max-width: 100%; }
+.racer-panel h2 a { color: #fff; text-decoration: none; } .racer-panel h2 a::after { content: ""; position: absolute; inset: 0 0 -100vh; }
+.racer-panel__desc { max-width: 38ch; margin: 1.5rem 0 1.75rem; font: 400 1.25rem/1.45 var(--font-body); color: #fff; }
+.racer-panel__go { display: flex; flex-wrap: wrap; gap: 14px; position: relative; z-index: 2; width: max-content; max-width: 100%; }
+.racer-btn { display: inline-flex; align-items: center; gap: .6em; min-height: 58px; padding: .4rem 2rem; background: #ff6f9f; color: #2b0914; font: italic 800 1.3125rem "Saira", "Arial Narrow", sans-serif; font-stretch: 70%; text-decoration: none; clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); transition: background-color .2s, transform .15s; }
+.racer-btn.is-quiet { background: #fff; color: #3a1422; } .racer-btn span { font-weight: 500; } .racer-btn:hover { background: #ffd1de; } .racer-btn:active { transform: translateY(2px); } .racer-btn:focus-visible { outline: 0; text-decoration: underline; text-decoration-thickness: 3px; }
+@media (max-width: 60rem) { .racer-panel h2 { font-size: min(34vw, 21vh); width: min-content; } .racer-panel__kanji { font-size: 44vw; } .racer-panel__in { padding-bottom: 5.25rem; } .racer-panel__film::after { background: linear-gradient(to top, rgb(58 20 34 / .96) 42%, rgb(58 20 34 / .5) 72%, transparent); } .racer-btn { width: 100%; justify-content: center; } .racer-panel__go { width: 100%; } }
 
-.hr-btn { display: inline-flex; align-items: center; gap: .6em; min-height: 56px; padding: .5rem 1.9rem; background: var(--hr-hot); color: var(--hr-on); font-weight: 700; font-style: italic; font-size: 1.25rem; font-stretch: 75%; text-decoration: none; clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); transition: background-color .2s, color .2s, transform .15s; }
-.hr-btn:hover { background: var(--hr-ink); color: var(--hr-paper); }
+/* Opening the game's page from here: the picture grows and the name moves into its place */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  .racer-panel__film, .hr-hero__film { view-transition-name: racer-film; } .racer-panel h2, .page-racer h1 { view-transition-name: racer-name; }
+  ::view-transition-group(racer-film), ::view-transition-group(racer-name) { animation-duration: .7s; animation-timing-function: cubic-bezier(.3, .8, .2, 1); }
+  ::view-transition-group(racer-name) { z-index: 2; } ::view-transition-old(racer-film), ::view-transition-new(racer-film) { height: 100%; object-fit: cover; }
+}
+
+/* ---------- the home page in layers ---------- */
+.page-home { overflow-x: clip; }
+.still { position: fixed; right: 1rem; bottom: 1rem; z-index: 40; min-height: 44px; padding: 0 1rem; border: 0; background: rgb(8 8 18 / .78); color: #fff; font: 600 .9375rem var(--font-body); cursor: pointer; border-radius: var(--radius-card); } .still:hover { background: #fff; color: #0a0b16; }
+.page-home .intro { position: relative; height: 100vh; height: 100svh; min-height: 620px; overflow: hidden; background: #0d1a10; }
+.intro__nav { position: relative; z-index: 3; } .intro__nav .nav, .intro__nav .nav a { color: #fff; }
+.intro__strips { position: absolute; inset: 0 -9vw; display: flex; gap: 10px; }
+.intro__strips::after { content: ""; position: absolute; inset: 0 0 auto; height: 130px; background: linear-gradient(rgb(6 10 8 / .8), transparent); pointer-events: none; }
+.strip { position: relative; flex: 1 1 0; overflow: hidden; transform: skewX(-9deg); transition: flex-grow .6s cubic-bezier(.2, .8, .2, 1); text-decoration: none; }
+.strip img, .strip video { position: absolute; top: -4%; left: -32%; width: 164%; height: 108%; max-width: none; object-fit: cover; transform: skewX(9deg) translate3d(calc(var(--px, 0) * -34px), calc(var(--py, 0) * -20px), 0) scale(1.04); transition: filter .4s; }
+.strip--pips img { image-rendering: pixelated; object-position: 42% 50%; } .strip--focus { background: #2a211a; } .strip--focus img { object-position: 50% 0; } .strip--lantern img { object-position: 38% 50%; }
+.strip span { position: absolute; left: 0; right: 0; top: 50%; transform: skewX(9deg); text-align: center; color: #fff; font: 700 clamp(1.25rem, 2.4vw, 2.5rem)/1 var(--font-head); text-shadow: 0 2px 18px rgb(0 0 0 / .8); opacity: 0; transition: opacity .3s; }
+.strip--racer span { font: italic 800 clamp(1.75rem, 3.6vw, 3.75rem)/1 "Saira", sans-serif; font-stretch: 50%; } .strip--pips span { font-family: var(--font-outlier); } .strip--focus span { font-family: var(--font-body); } .strip--lantern span { font-family: var(--font-serif); }
+.strip:hover, .strip:focus-visible { flex-grow: 1.9; } .strip:hover span, .strip:focus-visible span { opacity: 1; } .strip:hover :is(img, video), .strip:focus-visible :is(img, video) { filter: brightness(.7); } .strip:focus-visible { outline: 4px solid #fff; outline-offset: -8px; }
+@media (hover: none) { .strip span { opacity: 1; } }
+.intro__band { position: absolute; inset: auto 0 0; padding-top: 5vw; background: var(--color-field); clip-path: polygon(0 5vw, 100% 0, 100% 100%, 0 100%); }
+.page-home .intro__body { padding-block: clamp(.75rem, 2.5vh, 1.75rem) clamp(1.5rem, 5vh, 3rem); gap: var(--space-md); } .page-home .intro__line { max-width: 62ch; }
+@media (prefers-reduced-motion: no-preference) {
+  .strip { animation: strip-in .8s calc(var(--i, 0) * 90ms) cubic-bezier(.1, .8, .2, 1) backwards; } .strip:nth-child(2) { --i: 1; --from: 105%; } .strip:nth-child(3) { --i: 2; } .strip:nth-child(4) { --i: 3; --from: 105%; }
+  @keyframes strip-in { from { transform: skewX(-9deg) translateY(var(--from, -105%)); } }
+  .intro__band { animation: band-in .8s .3s cubic-bezier(.1, .8, .2, 1) backwards; } @keyframes band-in { from { transform: translateY(100%); } }
+}
+/* every project is a full screen that slides over the one before it, along a leaning edge */
+.page-home #projects > section { position: sticky; top: var(--stick, 0px); min-height: 100vh; min-height: 100svh; }
+.page-home #projects > section + section { margin-top: -5vw; clip-path: polygon(0 5vw, 100% 0, 100% 100%, 0 100%); }
+.page-home #projects > section::after { content: ""; position: absolute; inset: 0; background: #000; opacity: calc(var(--cover, 0) * .7); pointer-events: none; z-index: 5; }
+.page-home .about-band { position: relative; z-index: 1; margin-top: -5vw; padding-top: calc(5vw + var(--section-gap-s)); clip-path: polygon(0 5vw, 100% 0, 100% 100%, 0 100%); }
+.scene { position: relative; overflow: hidden; display: grid; align-items: center; padding-block: calc(5vw + 1.5rem) 3rem; }
+.scene > .wrap { position: relative; z-index: 2; width: 100%; } .scene .feature__in { display: block; } .scene .feature__text { max-width: 33rem; }
+.scene__back { position: absolute; inset: 0; width: 100%; height: 100%; }
+.scene h2 { font-size: clamp(3.25rem, 7.4vw, 7.5rem) !important; }
+.pips-rooms img { position: absolute; inset: -3%; width: 106%; height: 106%; max-width: none; object-fit: cover; image-rendering: pixelated; clip-path: inset(0 0 0 100%); transform: translate3d(calc(var(--px, 0) * -24px), calc(var(--py, 0) * -14px), 0); }
+.pips-rooms img.is-on { clip-path: inset(0); z-index: 1; animation: room-in .9s steps(12); } .pips-rooms img.was-on { clip-path: inset(0); }
+@keyframes room-in { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+.pips-rooms::after { content: ""; position: absolute; inset: 0; z-index: 2; background: linear-gradient(88deg, color-mix(in srgb, var(--pp-paper) 97%, transparent) 26%, color-mix(in srgb, var(--pp-paper) 55%, transparent) 50%, transparent 70%); }
+.pips-kings { position: absolute; right: 9vw; bottom: 7vh; width: 38vw; height: 72vh; z-index: 1; transform: translate3d(calc(var(--px, 0) * 40px), calc(var(--py, 0) * 20px), 0); }
+.pips-kings img { position: absolute; inset: 0; margin: auto auto 0; width: 100%; height: 100%; object-fit: contain; object-position: 50% 100%; image-rendering: pixelated; opacity: 0; transform: translateY(40%); filter: drop-shadow(0 24px 0 rgb(0 0 0 / .35)); }
+.pips-kings img.is-on { opacity: 1; transform: none; transition: transform .6s .45s steps(7), opacity 0s .45s; animation: king 1.1s 1.1s steps(3) infinite alternate; } @keyframes king { to { transform: translateY(-3%); } }
+.world-focus.scene { background: radial-gradient(80% 90% at 74% 40%, #57412f, var(--es-walnut) 70%); }
+.focus-clock { position: absolute; right: -3vw; top: 50%; margin: 0; max-width: none; translate: 0 -54%; font: 200 min(44vw, 92vh)/1 var(--font-body); letter-spacing: -.07em; font-variant-numeric: tabular-nums; color: var(--es-sage); opacity: .3; white-space: nowrap; transform: translate3d(calc(var(--px, 0) * -40px), 0, 0); }
+.focus-phones { position: absolute; inset: 0; } .focus-phones img { position: absolute; height: 74vh; width: auto; border-radius: 34px; box-shadow: 0 0 0 7px #0f0b08, 0 0 0 8px #6a5747, 0 50px 90px rgb(0 0 0 / .55); will-change: transform; }
+.focus-phones img:nth-child(1) { right: 4vw; top: 7vh; height: 50vh; filter: brightness(.6); } .focus-phones img:nth-child(2) { right: 34vw; top: 34vh; height: 56vh; filter: brightness(.75); } .focus-phones img:nth-child(3) { right: 7vw; top: 52vh; height: 60vh; filter: brightness(.85); } .focus-phones img:nth-child(4) { right: 19vw; top: 14vh; }
+.lantern-wall { background: #050408 url("img/ll/ll-sanctuary.jpg") 70% 50% / cover; opacity: .34; } .world-lantern.scene { background: #050408; }
+.lantern-light { --lx: 68%; --ly: 48%; --lr: 38vh; -webkit-mask-image: radial-gradient(circle at var(--lx) var(--ly), #000 0, rgb(0 0 0 / .85) calc(var(--lr) * .55), transparent var(--lr)); mask-image: radial-gradient(circle at var(--lx) var(--ly), #000 0, rgb(0 0 0 / .85) calc(var(--lr) * .55), transparent var(--lr)); }
+.lantern-light img { position: absolute; right: -12vw; top: 50%; width: 104vw; max-width: none; height: auto; translate: 0 -50%; filter: brightness(1.55) saturate(1.15); } .lantern-light::after { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at var(--lx) var(--ly), rgb(255 190 90 / .38), transparent calc(var(--lr) * .8)); mix-blend-mode: screen; }
+.world-lantern .feature__text { position: relative; } .world-lantern .feature__text::before { content: ""; position: absolute; inset: -8vh -9vw -8vh -30vw; z-index: -1; background: linear-gradient(90deg, #050408 72%, transparent); }
+.is-still .pips-kings img { animation-play-state: paused; }
+@media (max-width: 60rem) {
+  .page-home .intro__line { max-width: none; } .page-home .intro h1 { white-space: normal; font-size: 17vw; } .strip { flex-basis: 0; } .intro__strips { inset-inline: -14vw; }
+  .scene { align-items: end; padding-block: 46vh 5.5rem; } .scene .feature__text { max-width: none; } .scene .feature__facts, .scene .feature__note { display: none; }
+  .pips-rooms::after { background: linear-gradient(to top, var(--pp-paper) 42%, transparent 78%); } .pips-rooms img { height: 62%; bottom: auto; } .pips-kings { inset: 11vh 0 auto; width: 100%; height: 34vh; }
+  .focus-phones img { height: 40vh !important; border-radius: 20px; } .focus-phones img:nth-child(1) { right: -8vw; } .focus-phones img:nth-child(2) { right: 62vw; top: 12vh; } .focus-phones img:nth-child(3) { display: none; } .focus-phones img:nth-child(4) { right: 27vw; top: 9vh; } .world-focus .feature__text::before { content: ""; position: absolute; inset: 44vh 0 0; z-index: -1; background: linear-gradient(to top, var(--es-walnut) 78%, transparent); } .focus-clock { top: 24vh; }
+  .lantern-light { --ly: 26%; --lx: 55%; --lr: 27vh; } .lantern-light img { width: 230vw; right: -60vw; top: 27%; } .world-lantern .feature__text::before { inset: -4vh -30vw -20vh; background: linear-gradient(to top, #050408 80%, transparent); }
+}
+
+/* Hover Racer. Every scene is a stack: footage at the back, lettering, a 3D car, weather in front. */
+html:has(.page-racer) { scroll-padding-top: 0; scrollbar-color: #888 #0b0d1c; }
+.page-racer {
+  --hr-hot: #ff6f9f; --hr-deep: #3a1422; --hr-mist: #f9d5de; --hr-on: #2b0914; --night: #0a0b16;
+  --hr-face: 'Saira', 'Arial Narrow', sans-serif; --slant: 11deg;
+  --color-paper: var(--night); --color-ink: #fff; --color-focus: #fff;
+  background: var(--night); color: #fff; font-family: var(--hr-face); font-stretch: 88%; overflow-x: clip;
+}
+.page-racer[data-track="shibuya"] { --hr-hot: #ff5c9e; --hr-deep: #14102e; --hr-mist: #35e0ff; --hr-on: #1d0414; }
+.page-racer[data-track="undersea"] { --hr-hot: #4be8e0; --hr-deep: #04303f; --hr-mist: #b8f6f5; --hr-on: #02252b; }
+.page-racer[data-track="warehouse"] { --hr-hot: #ffa23a; --hr-deep: #2c1707; --hr-mist: #ffe0ad; --hr-on: #2a1200; }
+.page-racer[data-track="satoyama"] { --hr-hot: #ffc24b; --hr-deep: #202c10; --hr-mist: #f3eebc; --hr-on: #241900; }
+.page-racer h1, .page-racer h2, .page-racer h3 { font-family: var(--hr-face); font-stretch: 50%; font-style: italic; font-weight: 800; letter-spacing: -.01em; text-wrap: balance; color: inherit; margin: 0; }
+.page-racer h2 { font-size: clamp(2.75rem, 6vw, 6rem); line-height: .9; }
+.page-racer h3 { font-size: clamp(3rem, 7.4vw, 7.5rem); line-height: .86; }
+.page-racer p { max-width: 40ch; font-size: clamp(1.1875rem, 1.3vw, 1.625rem); line-height: 1.45; margin: 0; }
+.page-racer canvas, .page-racer video { display: block; }
+.page-racer video { width: 100%; height: 100%; object-fit: cover; }
+.page-racer :focus-visible { outline: 3px solid #fff; outline-offset: 3px; }
+.hr-wrap { max-width: 1680px; margin-inline: auto; padding-inline: clamp(1.25rem, 4vw, 4rem); }
+.hr-top { position: absolute; inset: 0 0 auto; z-index: 20; }
+.hr-top::before { content: ''; position: absolute; inset: 0 0 -60px; z-index: -1; background: linear-gradient(rgb(8 8 18 / .82), rgb(8 8 18 / .5) 45%, transparent); pointer-events: none; }
+.hr-top .nav, .hr-top .nav a { color: #fff; }
+
+.hr-btn { display: inline-flex; align-items: center; gap: .6em; min-height: 58px; padding: .5rem 2rem; background: var(--hr-hot); color: var(--hr-on); font-weight: 800; font-style: italic; font-size: 1.375rem; font-stretch: 70%; text-decoration: none; clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); position: relative; isolation: isolate; transition: color .25s, transform .15s; }
+.hr-btn::before { content: ''; position: absolute; inset: 0; background: #fff; z-index: -1; transform: translateX(-102%) skewX(-14deg); transition: transform .35s cubic-bezier(.2, .8, .2, 1); }
+.hr-btn:hover::before, .hr-btn:focus-visible::before { transform: scaleX(1.2) skewX(-14deg); }
+.hr-btn:hover, .hr-btn:focus-visible { color: #0a0b16; }
+.hr-btn:focus-visible { outline: 0; text-decoration: underline; }
 .hr-btn:active { transform: translateY(2px); }
-.hr-btn:focus-visible { outline: 0; background: var(--hr-ink); color: var(--hr-paper); text-decoration: underline; }
 .hr-btn span { font-weight: 500; }
-.hr-btn--big { font-size: clamp(1.375rem, 2.4vw, 2rem); min-height: 84px; padding-inline: 2.75rem; }
+.hr-btn--big { font-size: clamp(1.5rem, 2.4vw, 2.25rem); min-height: 88px; padding-inline: 2.75rem; }
 .hr-link { display: inline-flex; align-items: center; min-height: 44px; color: inherit; font-weight: 600; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: .3em; }
 .hr-link:hover { color: var(--hr-hot); }
-.hr-actions { display: flex; flex-wrap: wrap; gap: .75rem 1.75rem; align-items: center; margin-top: 1.5rem; }
+.hr-still { position: fixed; right: 1rem; bottom: 1rem; z-index: 40; min-height: 44px; padding: 0 1rem; border: 0; background: rgb(8 8 18 / .72); color: #fff; font: 600 .9375rem var(--hr-face); cursor: pointer; clip-path: polygon(10px 0, 100% 0, calc(100% - 10px) 100%, 0 100%); }
+.hr-still:hover { background: #fff; color: #0a0b16; }
 
-/* First screen: five leaning pictures, one of them open */
-.hr-hero { display: grid; grid-template-rows: minmax(300px, 1fr) auto; min-height: calc(100svh - 72px); overflow: clip; }
-.slats { display: flex; gap: 10px; margin-inline: -5vw; transform: skewX(calc(var(--slant) * -1)); }
-.slats button { flex: 1 1 0; min-width: 0; padding: 0; border: 0; background: var(--hr-ink); position: relative; overflow: hidden; cursor: pointer; transition: flex-grow .6s cubic-bezier(.2, .8, .2, 1); }
-.slats button[aria-pressed="true"] { flex-grow: 5; }
-.slats button:not([aria-pressed="true"]):hover { flex-grow: 1.5; }
-.slats img { position: absolute; top: 0; left: 50%; height: 100%; width: max(74vw, 128vh); max-width: none; object-fit: cover; transform: translateX(-50%) skewX(var(--slant)); }
-.slats button:focus-visible { outline-offset: -6px; outline-color: #fff; }
-.hr-hero__row { display: grid; grid-template-columns: auto minmax(18rem, 27rem); justify-content: space-between; align-items: end; gap: 2rem 3rem; padding-block: clamp(1.5rem, 4vh, 3rem); width: 100%; }
-.hr-hero__say p { font-size: 1.25rem; }
+/* Five leaning bars that change the world behind them. Closed for a moment when the page opens. */
+.hr-shutter { position: fixed; inset: 0; z-index: 60; pointer-events: none; overflow: hidden; visibility: hidden; }
+.hr-shutter i { position: absolute; top: -5%; height: 110%; width: 26vw; left: calc(var(--n) * 23vw - 13vw); transform: skewX(calc(var(--slant) * -1)) translateY(-115%); background: var(--c); }
+.hr-shutter i:nth-child(1) { --n: 0; --c: #14102e; } .hr-shutter i:nth-child(2) { --n: 1; --c: #ff8fb0; } .hr-shutter i:nth-child(3) { --n: 2; --c: #1fa7b8; } .hr-shutter i:nth-child(4) { --n: 3; --c: #ff9a3c; } .hr-shutter i:nth-child(5) { --n: 4; --c: #6d8b2c; }
+.hr-shutter b { position: absolute; inset: 0; display: grid; place-content: center; font: 900 clamp(7rem, 26vw, 26rem)/1 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', sans-serif; color: #fff; white-space: nowrap; opacity: 0; }
+.is-closing, .is-opening { visibility: visible; }
+.is-closing i { animation: shut .42s cubic-bezier(.7, 0, .2, 1) calc(var(--n) * 32ms) both; } .is-closing b { animation: sign-in .3s .28s both; }
+.is-opening i { transform: skewX(calc(var(--slant) * -1)); animation: open .46s cubic-bezier(.7, 0, .2, 1) calc(var(--n) * 32ms) both; } .is-opening b { animation: sign-out .22s both; }
+@keyframes shut { to { transform: skewX(calc(var(--slant) * -1)) translateY(0); } }
+@keyframes open { from { transform: skewX(calc(var(--slant) * -1)) translateY(0); } to { transform: skewX(calc(var(--slant) * -1)) translateY(115%); } }
+@keyframes sign-in { from { opacity: 0; transform: scale(1.35); } to { opacity: 1; } }
+@keyframes sign-out { from { opacity: 1; } to { opacity: 0; transform: scale(.85); } }
+
+/* 1. The opening */
+.hr-hero { height: 210vh; }
+.hr-hero__pin, .hr-tour__pin, .hr-drive__pin, .hr-two__pin, .hr-made__pin { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.hr-hero__film, .hr-hero__tint, .hr-hero__car, .hr-hero__weather { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hr-hero__film { will-change: transform; } .hr-hero__film img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.hr-hero__tint { background: radial-gradient(60vw 46vh at 12% 100%, var(--hr-deep), transparent), linear-gradient(to top, var(--hr-deep), color-mix(in srgb, var(--hr-deep) 55%, transparent) 24%, transparent 52%); }
+.hr-hero__kanji { position: absolute; right: -1vw; top: 3vh; max-width: none !important; font: 900 min(27vw, 50vh)/1 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', sans-serif !important; white-space: nowrap; color: transparent; -webkit-text-stroke: 2px rgb(255 255 255 / .5); will-change: transform; }
+.page-racer h1 { position: absolute; left: 0; right: 0; top: 11vh; display: flex; justify-content: center; gap: .17em; font-size: min(25.5vw, 58vh); line-height: .8; color: #fff; }
+.page-racer h1 span { will-change: transform; text-shadow: 0 .02em .22em rgb(10 6 20 / .35); }
+.hr-hero__car, .hr-hero__weather { pointer-events: none; }
+.hr-hero__foot { position: absolute; inset: auto 0 0; padding-bottom: clamp(1.25rem, 3.5vh, 2.5rem); display: flex; justify-content: space-between; align-items: end; gap: 2rem 3rem; }
+.hr-hero__say { display: grid; gap: 1.1rem; justify-items: start; }
+.hr-hero__say p { font-size: clamp(1.25rem, 1.4vw, 1.75rem); max-width: 34ch; }
+.hr-picks { display: flex; gap: 8px; margin-right: 8.5rem; }
+.hr-picks button { position: relative; width: clamp(64px, 8.4vw, 136px); height: 84px; padding: 0; border: 0; background: none; cursor: pointer; color: #fff; overflow: hidden; transform: skewX(calc(var(--slant) * -1)); transition: width .5s cubic-bezier(.2, .8, .2, 1); }
+.hr-picks img { position: absolute; inset: 0 -20%; width: 140%; height: 100%; object-fit: cover; transform: skewX(var(--slant)) scale(1.1); transition: transform .4s; }
+.hr-picks button::after { content: ''; position: absolute; inset: 0; background: linear-gradient(transparent 20%, rgb(8 8 18 / .85)); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .35); }
+.hr-picks span { position: absolute; left: 14px; right: 8px; bottom: 7px; z-index: 1; font: italic 700 1rem/1 var(--hr-face); font-stretch: 58%; text-align: left; transform: skewX(var(--slant)); }
+.hr-picks button:hover img { transform: skewX(var(--slant)) scale(1.24); }
+.hr-picks button[aria-pressed="true"] { width: clamp(96px, 13vw, 210px); } .hr-picks button[aria-pressed="true"]::after { box-shadow: inset 0 -5px 0 var(--hr-hot), inset 0 0 0 2px #fff; }
 @media (prefers-reduced-motion: no-preference) {
-  .slats button { animation: slat-in .8s cubic-bezier(.2, .8, .2, 1) backwards; }
-  .slats button:nth-child(2) { animation-delay: .06s; } .slats button:nth-child(3) { animation-delay: .12s; }
-  .slats button:nth-child(4) { animation-delay: .18s; } .slats button:nth-child(5) { animation-delay: .24s; }
-  @keyframes slat-in { from { transform: translateY(-102%); } }
+  .page-racer h1 { animation: head-in .9s cubic-bezier(.1, .8, .2, 1) backwards; }
+  .hr-hero__foot { animation: foot-in .7s .25s cubic-bezier(.1, .8, .2, 1) backwards; }
+  @keyframes head-in { from { letter-spacing: .25em; opacity: 0; } }
+  @keyframes foot-in { from { transform: translateY(60px); opacity: 0; } }
 }
 
-/* Track, body and paint pickers */
-.hr-tabs { display: grid; justify-items: start; margin-top: clamp(1.25rem, 3vh, 2.5rem); }
-.hr-tabs button { min-height: 48px; padding: .1rem 0; border: 0; background: none; color: inherit; cursor: pointer; font: italic 700 clamp(1.5rem, 2.3vw, 2.25rem)/1.1 var(--hr-face); font-stretch: 62%; text-align: left; opacity: .72; transition: opacity .2s, transform .25s, color .2s; }
-.hr-tabs button span { font-size: .55em; font-style: normal; font-weight: 500; margin-left: .35em; }
-.hr-tabs button:hover { opacity: 1; transform: translateX(6px); }
-.hr-tabs button[aria-pressed="true"] { opacity: 1; color: var(--hr-hot); transform: translateX(14px); }
+/* 2. Five tracks */
+.hr-tour { height: 620vh; }
+.hr-tour__films > div, .hr-tour__tint { position: absolute; inset: 0; } .hr-tour__films video { will-change: transform; }
+.hr-tour__tint { background: linear-gradient(80deg, color-mix(in srgb, var(--hr-deep) 92%, transparent), color-mix(in srgb, var(--hr-deep) 40%, transparent) 42%, transparent 62%), linear-gradient(to top, color-mix(in srgb, var(--hr-deep) 94%, transparent) 8%, transparent 32%); }
+.hr-tour h2 { position: absolute; left: clamp(1.25rem, 4vw, 4rem); top: clamp(1.5rem, 5vh, 3rem); font-size: clamp(1.75rem, 2.6vw, 2.75rem); }
+.hr-tour__map { position: absolute; right: 0; top: 4vh; width: 54vw; height: 84vh; }
+.hr-tour__card { position: absolute; left: clamp(1.25rem, 4vw, 4rem); bottom: 17vh; width: min(46vw, 44rem); visibility: hidden; transition: visibility 0s .35s; }
+.hr-tour__card > * { opacity: 0; transform: translate3d(-50px, 0, 0); transition: opacity .3s, transform .35s; }
+.hr-tour__card.is-on { visibility: visible; transition-delay: 0s; } .hr-tour__card.is-on > * { opacity: 1; transform: none; transition: opacity .5s .15s, transform .7s .15s cubic-bezier(.1, .8, .2, 1); }
+.hr-tour__card.is-on > :nth-child(3) { transition-delay: .23s; } .hr-tour__card.is-on > :nth-child(4) { transition-delay: .31s; }
+.hr-tour__card .hr-tour__kanji { font: 800 clamp(1.5rem, 2.6vw, 2.5rem)/1 'Hiragino Sans', 'Yu Gothic', 'Noto Sans JP', sans-serif; color: var(--hr-hot); margin-bottom: .6rem; }
+.hr-tour__card h3 + p { margin-top: 1.1rem; }
+.hr-tour dl { display: flex; flex-wrap: wrap; gap: 1rem 2.25rem; margin: 1.5rem 0 0; } .hr-tour dt { font-size: 1rem; }
+.hr-tour dd { margin: 0; font: italic 700 clamp(1.5rem, 2.3vw, 2.25rem)/1.1 var(--hr-face); font-stretch: 60%; font-variant-numeric: tabular-nums; }
+.hr-tour__rail { position: absolute; left: clamp(1.25rem, 4vw, 4rem); right: calc(clamp(1.25rem, 4vw, 4rem) + 8.5rem); bottom: 3.5vh; display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+.hr-tour__rail a { min-height: 48px; display: flex; align-items: center; color: #fff; text-decoration: none; font: italic 700 1.125rem var(--hr-face); font-stretch: 62%; box-shadow: inset 0 3px 0 rgb(255 255 255 / .4); transition: box-shadow .3s, color .3s; }
+.hr-tour__rail a:hover { box-shadow: inset 0 6px 0 #fff; } .hr-tour__rail a[aria-current] { color: var(--hr-hot); box-shadow: inset 0 6px 0 var(--hr-hot); }
 
-.hr-tracks { padding-block: clamp(4rem, 10vh, 7rem); }
-.hr-tracks__in { display: grid; grid-template-columns: minmax(19rem, 27rem) 1fr; grid-template-rows: auto 1fr; gap: 1.5rem 4rem; }
-.hr-map { grid-column: 2; grid-row: 1 / 3; position: relative; min-height: clamp(380px, 68vh, 720px); }
-.hr-map canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hr-pause { position: absolute; right: 0; bottom: 0; min-height: 44px; border: 0; background: none; color: inherit; font: 600 1rem var(--hr-face); text-decoration: underline; text-underline-offset: .3em; cursor: pointer; }
-.hr-tracks__facts dl { display: flex; gap: 2rem; margin: 1.5rem 0 0; }
-.hr-tracks__facts dt { font-size: 1rem; }
-.hr-tracks__facts dd { margin: 0; font: italic 700 2rem/1.1 var(--hr-face); font-stretch: 62%; font-variant-numeric: tabular-nums; }
+/* 3. The showroom, lit in the colours of the paint */
+.hr-garage { --main: #ecebe7; --trim: #c4161c; position: relative; height: 100vh; height: 100svh; min-height: 680px; overflow: hidden; isolation: isolate; background: radial-gradient(90% 70% at 62% 62%, color-mix(in srgb, var(--trim) 46%, #0d0c18), #0a0914 72%); }
+.hr-garage__lamps { position: absolute; inset: -10% -10% 34%; display: flex; justify-content: space-around; transform: skewX(calc(var(--slant) * -1)); mask-image: linear-gradient(#000 30%, transparent); -webkit-mask-image: linear-gradient(#000 30%, transparent); }
+.hr-garage__lamps i { width: 7vw; background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--main) 60%, var(--trim)), transparent); opacity: .16; animation: lamp 6s calc(var(--i, 0) * -1.1s) ease-in-out infinite; }
+.hr-garage__lamps i:nth-child(2) { --i: 1; } .hr-garage__lamps i:nth-child(3) { --i: 2; } .hr-garage__lamps i:nth-child(4) { --i: 3; } .hr-garage__lamps i:nth-child(5) { --i: 4; } .hr-garage__lamps i:nth-child(6) { --i: 5; } .hr-garage__lamps i:nth-child(7) { --i: 6; }
+@keyframes lamp { 50% { opacity: .5; } }
+.hr-garage__name { position: absolute; top: 24vh; left: 0; display: flex; width: max-content; max-width: none !important; font: italic 800 min(34vw, 62vh)/.8 var(--hr-face) !important; font-stretch: 50% !important; white-space: pre; color: transparent; -webkit-text-stroke: 2px color-mix(in srgb, var(--main) 55%, var(--trim)); opacity: .5; animation: slide 46s linear infinite; }
+@keyframes slide { to { transform: translateX(-50%); } }
+.hr-garage__car { position: absolute; inset: 0; width: 100%; height: 100%; cursor: grab; touch-action: pan-y; } .hr-garage__car:active { cursor: grabbing; } .hr-garage__car:focus-visible { outline-offset: -8px !important; }
+.hr-garage__in { position: relative; height: 100%; display: flex; flex-direction: column; justify-content: space-between; padding-block: clamp(2.5rem, 7vh, 4.5rem) 2rem; pointer-events: none; }
+.hr-garage__in button { pointer-events: auto; } .hr-garage h2 { max-width: 8ch; } .hr-garage__about { margin-top: 1.25rem !important; max-width: 24ch !important; }
+.hr-tabs { display: grid; justify-items: start; margin-top: 1.5rem; }
+.hr-tabs button { min-height: 46px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; font: italic 700 clamp(1.5rem, 2.1vw, 2.125rem)/1.1 var(--hr-face); font-stretch: 60%; text-align: left; opacity: .75; transition: opacity .2s, transform .3s; }
+.hr-tabs button span { font: 500 .55em 'Yu Gothic', sans-serif; margin-left: .35em; } .hr-tabs button:hover { opacity: 1; transform: translateX(8px); }
+.hr-tabs button[aria-pressed="true"] { opacity: 1; transform: translateX(20px); } .hr-tabs button { position: relative; } .hr-tabs button::before { content: ''; position: absolute; left: -20px; top: 20%; bottom: 20%; width: 7px; background: #fff; transform: skewX(calc(var(--slant) * -1)) scaleY(0); transition: transform .3s; } .hr-tabs button[aria-pressed="true"]::before { transform: skewX(calc(var(--slant) * -1)); }
+.hr-paint p { font: italic 700 clamp(1.75rem, 3vw, 2.75rem)/1 var(--hr-face); font-stretch: 60%; margin-bottom: .9rem; }
+.hr-chips { display: flex; flex-wrap: wrap; gap: 6px; padding: 0 9rem 0 8px; }
+.hr-chips button { width: clamp(44px, 5vw, 84px); height: 52px; padding: 0; border: 0; cursor: pointer; transform: skewX(calc(var(--slant) * -1)); background: linear-gradient(90deg, var(--a) 0 66%, var(--b) 66%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .35); transition: transform .2s; }
+.hr-chips button:hover { transform: skewX(calc(var(--slant) * -1)) translateY(-6px); } .hr-chips button[aria-pressed="true"] { box-shadow: 0 0 0 3px #0a0914, 0 0 0 6px #fff; }
 
-/* The showroom is dark in the game, so it is dark here */
-.hr-cars { --hr-ink: #f1eff8; --hr-hot: #5fe6ff; background: #0b0914; color: var(--hr-ink); display: grid; min-height: 100svh; overflow: clip; }
-.hr-cars > * { grid-area: 1 / 1; }
-.hr-cars__shot { width: 100%; height: 100%; object-fit: cover; object-position: 60% 50%; }
-.hr-cars__in { width: 100%; display: flex; flex-direction: column; justify-content: space-between; gap: 2rem; padding-block: clamp(3rem, 8vh, 5rem) 2.5rem; position: relative; pointer-events: none; }
-.hr-cars__in button { pointer-events: auto; }
-.hr-cars h2 { max-width: 9ch; }
-.hr-paint p { font: italic 700 clamp(1.75rem, 3vw, 2.75rem)/1 var(--hr-face); font-stretch: 62%; margin-bottom: .9rem; }
-.hr-chips { display: flex; flex-wrap: wrap; gap: 6px; padding-left: 8px; }
-.hr-chips button { width: clamp(44px, 5.4vw, 84px); height: 48px; padding: 0; border: 0; cursor: pointer; transform: skewX(calc(var(--slant) * -1)); background: linear-gradient(90deg, var(--a) 0 66%, var(--b) 66%); box-shadow: inset 0 0 0 1px rgb(255 255 255 / .28); transition: transform .2s; }
-.hr-chips button:hover { transform: skewX(calc(var(--slant) * -1)) translateY(-4px); }
-.hr-chips button[aria-pressed="true"] { box-shadow: 0 0 0 3px #0b0914, 0 0 0 6px var(--hr-hot); }
+/* 4. Driving */
+.hr-drive { height: 460vh; }
+.hr-drive__pin { --nitro: 0; background: #14102e; }
+.hr-drive__pin > video, .hr-drive__tint, .hr-drive__lines, .hr-drive__car { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hr-drive__tint { background: linear-gradient(80deg, rgb(12 9 30 / .94), rgb(12 9 30 / .62) 36%, transparent 62%), radial-gradient(60% 70% at 50% 55%, transparent, rgb(255 30 160 / calc(var(--nitro) * .5))), linear-gradient(to top, rgb(12 9 30 / .8), transparent 40%); }
+.hr-drive__in { position: relative; height: 100%; } .hr-drive h2 { position: absolute; top: clamp(1.5rem, 5vh, 3rem); font-size: clamp(1.75rem, 2.6vw, 2.75rem); }
+.hr-drive__steps { position: absolute; top: 20vh; } .hr-drive__step { position: absolute; width: min(40vw, 32rem); opacity: 0; visibility: hidden; transform: translate3d(0, 60px, 0); transition: opacity .3s, transform .45s cubic-bezier(.2, .8, .2, 1), visibility 0s .4s; }
+.hr-drive__step.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: .08s, .08s, 0s; } .hr-drive__step h3 { font-size: clamp(3.5rem, 9.5vw, 10rem); white-space: nowrap; } .hr-drive__step p { margin-top: 1rem; }
+.hr-dial { position: absolute; right: 3vw; bottom: 9vh; width: min(31vw, 56vh); overflow: visible; }
+.hr-dial__face { fill: rgb(10 9 22 / .5); } .hr-dial__back, .hr-dial__arc, .hr-dial__tank { fill: none; stroke-width: 2.4; transform: rotate(135deg); transform-origin: 50px 50px; } .hr-dial__back { stroke: rgb(255 255 255 / .2); stroke-dasharray: 75 100; }
+.hr-dial__arc { stroke: color-mix(in srgb, #ff3fae calc(var(--nitro) * 100%), #35e0ff); stroke-dasharray: 100; stroke-dashoffset: 100; } .hr-dial__tank { stroke: #ff3fae; stroke-dasharray: 100; stroke-dashoffset: 100; }
+.hr-dial__ticks line { stroke: #fff; stroke-width: .5; } .hr-dial__ticks text { fill: #fff; font: 600 4.4px var(--hr-face); text-anchor: middle; }
+.hr-dial__needle { fill: #ff3355; transform: rotate(-135deg); transform-origin: 50px 50px; } .hr-dial__hub { fill: #0a0916; stroke: rgb(255 255 255 / .5); stroke-width: .5; }
+.hr-dial__num { fill: #fff; font: italic 800 13px var(--hr-face); font-stretch: 58%; text-anchor: middle; font-variant-numeric: tabular-nums; } .hr-dial__unit { fill: #fff; font: 500 4.4px var(--hr-face); text-anchor: middle; }
 
-.hr-two { padding-block: clamp(4rem, 10vh, 7rem); }
-.hr-two h2 { max-width: 17ch; }
-.hr-two__shot { display: block; width: 100%; height: auto; margin-block: clamp(1.75rem, 4vh, 3rem); }
-.hr-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem 3rem; }
+/* 5. Together */
+.hr-two { height: 380vh; }
+.hr-two__pin { background: linear-gradient(160deg, var(--hr-hot), color-mix(in srgb, var(--hr-hot) 55%, var(--hr-deep))); color: #fff; }
+.hr-two__kanji { position: absolute; right: -3vw; bottom: -9vh; font: 900 min(52vw, 92vh)/1 'Yu Gothic', 'Hiragino Sans', sans-serif; color: rgb(255 255 255 / .16); white-space: nowrap; }
+.hr-two__screen { position: absolute; inset: 0; display: flex; flex-direction: column; background: #0a0b16; will-change: transform; overflow: hidden; box-shadow: 0 40px 120px rgb(0 0 0 / .5); }
+.hr-half { overflow: hidden; width: 100%; } .hr-half + .hr-half { box-shadow: 0 -6px 0 #0a0b16; will-change: transform; }
+.hr-two__say { position: absolute; opacity: 0; visibility: hidden; transform: translate3d(60px, 0, 0); transition: opacity .35s, transform .6s cubic-bezier(.1, .8, .2, 1), visibility 0s .4s; } .hr-two__say.is-on { opacity: 1; visibility: visible; transform: none; transition-delay: 0s; }
+.hr-two__say.is-first { left: 0; bottom: 0; padding: 3.5vh 7rem 4vh clamp(1.25rem, 4vw, 4rem); background: linear-gradient(var(--hr-deep), var(--hr-deep)); clip-path: polygon(0 0, 100% 0, calc(100% - 4.5rem) 100%, 0 100%); } .hr-two__say.is-first h3 { font-size: clamp(2.25rem, 4.6vw, 4.75rem); } .hr-two__say p { margin-top: .75rem; }
+.hr-two__say.is-last { left: 52vw; right: clamp(1.25rem, 4vw, 4rem); top: 50%; translate: 0 -50%; color: var(--hr-deep); } .hr-two__say.is-last h3 { font-size: clamp(2.5rem, 5.2vw, 5.5rem); } .hr-two__say.is-last p { font-weight: 600; }
+.hr-seats { list-style: none; margin: 2.5vh 0 0; padding: 0 0 0 1rem; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.hr-seat { position: relative; height: 12.5vh; min-height: 78px; background: var(--hr-deep); color: #fff; transform: skewX(calc(var(--slant) * -1)) scale(.6); opacity: 0; transition: transform .45s cubic-bezier(.2, 1.5, .4, 1), opacity .2s; overflow: hidden; }
+.hr-seat.is-on { transform: skewX(calc(var(--slant) * -1)); opacity: 1; } .hr-seat.is-bot { background: color-mix(in srgb, var(--hr-deep) 60%, transparent); }
+.hr-seat canvas { position: absolute; left: 50%; top: 42%; width: 118%; transform: translate(-50%, -50%) skewX(var(--slant)); } .hr-seat span { position: absolute; left: 16px; bottom: 6px; font: italic 700 1rem/1 var(--hr-face); font-stretch: 62%; transform: skewX(var(--slant)); }
 
-.hr-drive__in { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4rem; padding-block: clamp(3rem, 8vh, 5rem); }
-.hr-drive h2 { max-width: 10ch; }
-.hr-drive__text, .hr-made__in > div { display: grid; gap: 1.1rem; justify-items: start; align-content: start; }
-.hr-drive__shot { display: block; width: 100%; height: auto; }
+/* 6. Made */
+.hr-made { height: 460vh; }
+.hr-made__pin { --lit: 0; background: #06203a; }
+.hr-made__grid { position: absolute; inset: -60px; background: linear-gradient(rgb(110 210 255 / .16) 1px, transparent 1px) 0 0 / 60px 60px, linear-gradient(90deg, rgb(110 210 255 / .16) 1px, transparent 1px) 0 0 / 60px 60px, linear-gradient(rgb(110 210 255 / .3) 1px, transparent 1px) 0 0 / 300px 300px, linear-gradient(90deg, rgb(110 210 255 / .3) 1px, transparent 1px) 0 0 / 300px 300px; animation: drift 9s linear infinite; }
+@keyframes drift { to { transform: translate(60px, 60px); } }
+.hr-made__stage { position: absolute; inset: 0; opacity: var(--lit); background: radial-gradient(70% 60% at 62% 62%, #a8431f, #1b0f1c 75%); }
+.hr-made__car { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hr-made__in { position: relative; height: 100%; } .hr-made h2 { position: absolute; top: clamp(1.5rem, 5vh, 3rem); font-size: clamp(1.75rem, 2.6vw, 2.75rem); }
+.hr-made__steps { position: absolute; bottom: 44vh; } .hr-made__step { position: absolute; top: 0; width: min(34vw, 27rem); opacity: 0; visibility: hidden; clip-path: inset(0 100% 0 0); transition: opacity .3s, clip-path .6s cubic-bezier(.2, .8, .2, 1), visibility 0s .4s; } .hr-made__step.is-on { opacity: 1; visibility: visible; clip-path: inset(-10% -10% -10% -10%); transition-delay: .1s, .1s, 0s; }
+.hr-made__step h3 { font-size: clamp(4rem, 10vw, 10.5rem); } .hr-made__step p { margin-top: 1rem; }
 
-.hr-made { padding-block: clamp(4rem, 12vh, 8rem); }
-.hr-made__in { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem 4rem; }
-.hr-get { background: var(--hr-ink); color: var(--hr-paper); padding-block: clamp(4rem, 14vh, 9rem); transition: background-color .18s, color .18s; }
-.hr-get h2 { font-size: clamp(3.5rem, 10vw, 10rem); line-height: .85; max-width: 9ch; }
-.hr-get .hr-btn { background: var(--hr-paper); color: var(--hr-ink); margin-block: 2.5rem; }
-.hr-get .hr-btn:hover, .hr-get .hr-btn:focus-visible { background: #fff; color: #111; }
+/* 7. The start */
+.hr-get { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; background: #202c10; isolation: isolate; display: grid; }
+.hr-get > video, .hr-get__tint, .hr-get__car { position: absolute; inset: 0; width: 100%; height: 100%; } .hr-get__tint { background: linear-gradient(80deg, rgb(20 26 8 / .92), rgb(20 26 8 / .35) 55%, transparent), linear-gradient(to top, rgb(20 26 8 / .7), transparent 45%); }
+.hr-get__car { pointer-events: none; }
+.hr-lamps { position: absolute; top: clamp(2rem, 6vh, 4rem); right: clamp(1.25rem, 4vw, 4rem); display: flex; gap: clamp(8px, 1vw, 16px); padding: 14px 22px; background: rgb(8 8 14 / .82); transform: skewX(calc(var(--slant) * -1)); }
+.hr-lamps i { width: clamp(30px, 4.6vw, 74px); aspect-ratio: 1; border-radius: 50%; background: #2a1012; box-shadow: inset 0 0 0 3px rgb(255 255 255 / .12); transform: skewX(var(--slant)); transition: background-color .12s, box-shadow .12s; } .hr-lamps i.is-on { background: #ff2a2a; box-shadow: 0 0 34px 6px rgb(255 42 42 / .75), inset 0 0 0 3px rgb(255 190 180 / .8); } .is-go .hr-lamps i { background: #35e07a; box-shadow: 0 0 34px 6px rgb(53 224 122 / .6); }
+.hr-get__in { position: relative; width: 100%; align-self: end; padding-block: 20vh 4.75rem; } .hr-get h2 { font-size: clamp(3.5rem, min(11vw, 19vh), 12rem); line-height: .82; max-width: 8ch; }
+.hr-get .hr-btn { margin-block: 1.75rem; } .hr-get__notes { display: grid; grid-template-columns: repeat(3, minmax(0, 24rem)); gap: 1.25rem 3rem; } .hr-get__notes p { font-size: clamp(1.0625rem, 1vw, 1.25rem); }
+
+.no-3d .hr-garage__car, .no-3d .hr-seat canvas, .no-3d .hr-made__car { display: none; }
+.hr-garage__still { position: absolute; right: 0; bottom: 0; width: 72%; height: 100%; object-fit: cover; -webkit-mask-image: linear-gradient(90deg, transparent, #000 30%); mask-image: linear-gradient(90deg, transparent, #000 30%); }
+.is-still .hr-garage__lamps i, .is-still .hr-garage__name, .is-still .hr-made__grid { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .page-racer * { animation: none !important; transition-duration: .01s !important; } }
 
 @media (max-width: 60rem) {
-  .hr-hero__row, .hr-tracks__in, .hr-drive__in, .hr-made__in { grid-template-columns: minmax(0, 1fr); }
-  .hr-map { grid-column: 1; grid-row: auto; min-height: 380px; }
-  .hr-cols { grid-template-columns: 1fr; }
-  .hr-cols p, .page-racer p { max-width: 60ch; }
-  .hr-cars { grid-template-rows: auto auto; min-height: 0; }
-  .hr-cars__shot { grid-area: 2 / 1; height: auto; aspect-ratio: 4 / 3; }
-  .hr-cars__in { grid-area: 1 / 1; display: contents; }
-  .hr-cars__in > div { padding-inline: clamp(1.25rem, 4vw, 4rem); }
-  .hr-cars__in > div:first-child { grid-row: 1; padding-top: 4rem; }
-  .hr-paint { grid-row: 3; padding-block: 1rem 3rem; }
-  .hr-cars > .hr-cars__in > div { grid-column: 1; }
+  .hr-hero__foot { display: grid; padding-bottom: 5rem; gap: 1.25rem; } .hr-picks { margin-right: 0; gap: 6px; padding-left: 8px; } .hr-picks button { height: 64px; width: 100%; } .hr-picks button[aria-pressed="true"] { width: 190%; } .hr-picks span { font-size: .875rem; } .hr-picks button:not([aria-pressed="true"]) span { display: none; }
+  .page-racer h1 { flex-direction: column; align-items: center; gap: 0; top: 14vh; font-size: min(38vw, 23vh); line-height: .8; } .hr-hero__kanji { top: 9vh; font-size: 44vw !important; }
+  .hr-tour__map { width: 100%; height: 48vh; top: 8vh; } .hr-tour__card { width: auto; right: 1.25rem; bottom: 9.5rem; } .hr-tour__tint { background: linear-gradient(to top, var(--hr-deep) 12%, color-mix(in srgb, var(--hr-deep) 72%, transparent) 46%, transparent 78%), linear-gradient(var(--hr-deep), transparent 16%); } .hr-tour dl { gap: .5rem 1.5rem; margin-top: 1rem; } .hr-tour__card h3 + p { margin-top: .75rem; }
+  .hr-tour__rail { right: 1.25rem; bottom: 4.75rem; } .hr-tour__rail a { font-size: 0; min-height: 44px; }
+  .hr-garage { height: auto; min-height: 0; } .hr-garage__in { display: block; padding-bottom: 5.5rem; } .hr-garage__car { position: absolute; top: 24rem; height: 340px; bottom: auto; } .hr-garage h2 { max-width: none; } .hr-garage__about { display: none; } .hr-paint { margin-top: 350px; } .hr-chips { padding-right: 0; } .hr-garage__name { top: 27rem; font-size: 60vw !important; }
+  .hr-drive__tint { background: radial-gradient(90% 50% at 50% 62%, transparent, rgb(255 30 160 / calc(var(--nitro) * .4))), linear-gradient(rgb(12 9 30 / .94) 30%, rgb(12 9 30 / .3) 52%, rgb(12 9 30 / .75)); }
+  .hr-two__pin { background: var(--hr-hot); }
+  .hr-get__tint { background: linear-gradient(to top, rgb(20 26 8 / .95) 52%, rgb(20 26 8 / .3) 78%, transparent); }
+  .hr-drive__step { width: calc(100vw - 2.5rem); } .hr-drive__steps { top: 13vh; } .hr-dial { width: min(58vw, 36vh); right: 5vw; bottom: 5rem; }
+  .hr-two__say.is-first { right: 0; padding: 2rem 3.5rem 5rem 1.25rem; clip-path: polygon(0 0, 100% 0, calc(100% - 2.5rem) 100%, 0 100%); } .hr-two__say.is-last { left: 1.25rem; right: 1.25rem; top: 36vh; bottom: auto; translate: none; } .hr-seat { height: 8.5vh; min-height: 56px; } .hr-seat span { font-size: .8125rem; left: 10px; } .hr-seats { grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 1.25rem; }
+  .hr-made__steps { bottom: auto; top: 13vh; } .hr-made__step { width: calc(100vw - 2.5rem); }
+  .hr-get__notes { grid-template-columns: 1fr; padding-bottom: 3rem; } .hr-get__in { padding-top: 46vh; }
 }
-@media (max-width: 40rem) {
-  .slats { gap: 6px; --slant: 7deg; margin-inline: -12vw; }
-  .slats button[aria-pressed="true"] { flex-grow: 4.5; }
-  .page-racer h1 { font-size: 25.5vw; }
-  .hr-tracks__facts dl { gap: 1.25rem; }
-  .hr-tracks__facts dd { font-size: 1.75rem; }
-}
-@media (prefers-reduced-motion: reduce) { .page-racer *, .page-racer { transition: none !important; } }
 
 </style>
 </head>
 <body class="page-racer">
 <a class="skip" href="#main">Skip to content</a>
+<div class="hr-shutter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b data-shutter-sign lang="ja"></b></div>
+<button type="button" class="hr-still" data-pause>Pause motion</button>
 <header class="hr-top hr-wrap"><div class="nav">
   <a class="wordmark" href="index.html" aria-label="Tyler Wedderburn, home">Tyler Wedderburn</a>
   <nav aria-label="Pages"><ul class="nav__links">
@@ -809,107 +952,172 @@ html:has(.page-racer) { scroll-padding-top: 0; }
 
 <main id="main">
   <section class="hr-hero" aria-labelledby="hr-head">
-    <div class="slats" data-slats role="group" aria-label="Pick a track">
-      <button type="button" data-pick="shibuya" aria-pressed="false" aria-label="Shibuya Crossing"><img src="img/hr/shibuya.jpg" width="1920" height="1080" alt="" fetchpriority="high"></button>
-      <button type="button" data-pick="sakura" aria-pressed="true" aria-label="Sakura Forest"><img src="img/hr/sakura.jpg" width="1920" height="1080" alt="" fetchpriority="high"></button>
-      <button type="button" data-pick="undersea" aria-pressed="false" aria-label="Sunken Shrine"><img src="img/hr/undersea.jpg" width="1920" height="1080" alt=""></button>
-      <button type="button" data-pick="warehouse" aria-pressed="false" aria-label="Warehouse Nine"><img src="img/hr/warehouse.jpg" width="1920" height="1080" alt=""></button>
-      <button type="button" data-pick="satoyama" aria-pressed="false" aria-label="Satoyama Road"><img src="img/hr/satoyama.jpg" width="1920" height="1080" alt=""></button>
-    </div>
-    <div class="hr-wrap hr-hero__row">
-      <h1 id="hr-head">Hover Racer</h1>
-      <div class="hr-hero__say">
-        <p>An anti-gravity racing game for Windows. Twelve cars, five tracks, up to 700 km/h. Free.</p>
-        <div class="hr-actions">
+    <div class="hr-hero__pin">
+      <div class="hr-hero__film" data-hero-film><img src="img/hr/film/fly-sakura.jpg" width="1280" height="720" alt="" fetchpriority="high"></div>
+      <div class="hr-hero__tint"></div>
+      <p class="hr-hero__kanji" data-hero-kanji lang="ja" aria-hidden="true">桜の森</p>
+      <h1 id="hr-head" aria-label="Hover Racer"><span aria-hidden="true">Hover</span> <span aria-hidden="true">Racer</span></h1>
+      <canvas class="hr-hero__car" data-hero-car aria-hidden="true"></canvas>
+      <canvas class="hr-hero__weather" data-weather aria-hidden="true"></canvas>
+      <div class="hr-hero__foot hr-wrap">
+        <div class="hr-hero__say">
+          <p>An anti-gravity racing game for Windows. Twelve cars, five tracks, up to 700 km/h. Free.</p>
           <a class="hr-btn" href="https://github.com/Twedderburn/Hover-Racer/releases/latest/download/HoverRacer-Windows.zip">Download for Windows</a>
-          <a class="hr-link" href="#tracks">See the tracks</a>
+        </div>
+        <div class="hr-picks" role="group" aria-label="Pick a track">
+        <button type="button" data-pick="shibuya" aria-pressed="false"><img src="img/hr/film/show-shibuya-t.jpg" width="320" height="180" alt=""><span>Shibuya Crossing</span></button>
+        <button type="button" data-pick="sakura" aria-pressed="true"><img src="img/hr/film/show-sakura-t.jpg" width="320" height="180" alt=""><span>Sakura Forest</span></button>
+        <button type="button" data-pick="undersea" aria-pressed="false"><img src="img/hr/film/show-undersea-t.jpg" width="320" height="180" alt=""><span>Sunken Shrine</span></button>
+        <button type="button" data-pick="warehouse" aria-pressed="false"><img src="img/hr/film/show-warehouse-t.jpg" width="320" height="180" alt=""><span>Warehouse Nine</span></button>
+        <button type="button" data-pick="satoyama" aria-pressed="false"><img src="img/hr/film/show-satoyama-t.jpg" width="320" height="180" alt=""><span>Satoyama Road</span></button>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="hr-tracks" id="tracks" aria-labelledby="hr-tracks-head">
-    <div class="hr-wrap hr-tracks__in">
-      <div class="hr-tracks__list">
-        <h2 id="hr-tracks-head">Five tracks through Japan</h2>
-        <div class="hr-tabs" role="group" aria-label="Track">
-          <button type="button" data-pick="shibuya" aria-pressed="false">Shibuya Crossing <span lang="ja">渋谷</span></button>
-          <button type="button" data-pick="sakura" aria-pressed="true">Sakura Forest <span lang="ja">桜の森</span></button>
-          <button type="button" data-pick="undersea" aria-pressed="false">Sunken Shrine <span lang="ja">海底神社</span></button>
-          <button type="button" data-pick="warehouse" aria-pressed="false">Warehouse Nine <span lang="ja">九番倉庫</span></button>
-          <button type="button" data-pick="satoyama" aria-pressed="false">Satoyama Road <span lang="ja">里山</span></button>
-        </div>
-      </div>
-      <div class="hr-map">
-        <canvas data-map role="img" aria-label="Map of the chosen track with twelve cars driving round it"></canvas>
-        <button type="button" class="hr-pause" data-map-toggle aria-pressed="false">Pause the cars</button>
-      </div>
-      <div class="hr-tracks__facts" aria-live="polite">
-        <p data-track-about>Climbing S-bends, a hairpin, a slow garden climb and a bridge over your own road.</p>
-        <dl>
-          <div><dt>Length</dt><dd data-track-length>10.2 km</dd></div>
-          <div><dt>Flying lap</dt><dd data-track-lap></dd></div>
-          <div><dt>Top to bottom</dt><dd data-track-climb></dd></div>
-        </dl>
-      </div>
+  <section class="hr-tour" id="tracks" aria-labelledby="hr-tour-head">
+    <div class="hr-tour__pin">
+      <div class="hr-tour__films" data-tour-films aria-hidden="true"></div>
+      <div class="hr-tour__tint"></div>
+      <h2 id="hr-tour-head">Five tracks</h2>
+      <canvas class="hr-tour__map" data-map role="img" aria-label="A turning model of the track's road with twelve cars on it"></canvas>
+      <article class="hr-tour__card" data-of="shibuya">
+        <p class="hr-tour__kanji" lang="ja" aria-hidden="true">渋谷</p>
+        <h3>Shibuya Crossing</h3>
+        <p>A hairpin, a loop, a wall ride, a long drop and a run round the city blocks.</p>
+        <dl><div><dt>Length</dt><dd></dd></div><div><dt>Flying lap</dt><dd></dd></div><div><dt>Top speed</dt><dd></dd></div><div><dt>Top to bottom</dt><dd></dd></div></dl>
+      </article>
+      <article class="hr-tour__card" data-of="sakura">
+        <p class="hr-tour__kanji" lang="ja" aria-hidden="true">桜の森</p>
+        <h3>Sakura Forest</h3>
+        <p>Climbing S-bends, a hairpin, a slow garden climb and a bridge over your own road.</p>
+        <dl><div><dt>Length</dt><dd></dd></div><div><dt>Flying lap</dt><dd></dd></div><div><dt>Top speed</dt><dd></dd></div><div><dt>Top to bottom</dt><dd></dd></div></dl>
+      </article>
+      <article class="hr-tour__card" data-of="undersea">
+        <p class="hr-tour__kanji" lang="ja" aria-hidden="true">海底神社</p>
+        <h3>Sunken Shrine</h3>
+        <p>A dive to the sea floor, a loop, one huge left and a trench hairpin.</p>
+        <dl><div><dt>Length</dt><dd></dd></div><div><dt>Flying lap</dt><dd></dd></div><div><dt>Top speed</dt><dd></dd></div><div><dt>Top to bottom</dt><dd></dd></div></dl>
+      </article>
+      <article class="hr-tour__card" data-of="warehouse">
+        <p class="hr-tour__kanji" lang="ja" aria-hidden="true">九番倉庫</p>
+        <h3>Warehouse Nine</h3>
+        <p>A lap of the whole site: two halls, the container port and the loading bays.</p>
+        <dl><div><dt>Length</dt><dd></dd></div><div><dt>Flying lap</dt><dd></dd></div><div><dt>Top speed</dt><dd></dd></div><div><dt>Top to bottom</dt><dd></dd></div></dl>
+      </article>
+      <article class="hr-tour__card" data-of="satoyama">
+        <p class="hr-tour__kanji" lang="ja" aria-hidden="true">里山</p>
+        <h3>Satoyama Road</h3>
+        <p>A steep climb, a long ridge straight, five quick bends and a run round the village.</p>
+        <dl><div><dt>Length</dt><dd></dd></div><div><dt>Flying lap</dt><dd></dd></div><div><dt>Top speed</dt><dd></dd></div><div><dt>Top to bottom</dt><dd></dd></div></dl>
+      </article>
+      <nav class="hr-tour__rail" aria-label="Tracks">
+        <a href="#tracks">Shibuya Crossing</a>
+        <a href="#tracks">Sakura Forest</a>
+        <a href="#tracks">Sunken Shrine</a>
+        <a href="#tracks">Warehouse Nine</a>
+        <a href="#tracks">Satoyama Road</a>
+      </nav>
     </div>
   </section>
 
-  <section class="hr-cars" id="cars" aria-labelledby="hr-cars-head">
-    <img class="hr-cars__shot" data-car src="img/hr/cars/0-0.jpg" width="1600" height="900" alt="Ryusei in Original" loading="lazy">
-    <div class="hr-wrap hr-cars__in">
+  <section class="hr-garage" id="cars" aria-labelledby="hr-garage-head">
+    <div class="hr-garage__lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="hr-garage__name" data-garage-name aria-hidden="true"></p>
+    <canvas class="hr-garage__car" data-garage-car tabindex="0" role="img" aria-label="The chosen car in 3D. Drag it, or use the left and right arrow keys, to turn it."></canvas>
+    <div class="hr-wrap hr-garage__in">
       <div>
-        <h2 id="hr-cars-head">Five cars, 61 paint jobs</h2>
+        <h2 id="hr-garage-head">Five cars, 61 paint jobs</h2>
         <div class="hr-tabs" role="group" aria-label="Car" data-bodies></div>
+        <p class="hr-garage__about" data-about></p>
       </div>
       <div class="hr-paint">
-        <p data-paint aria-live="polite">Original</p>
+        <p data-paint aria-live="polite"></p>
         <div class="hr-chips" role="group" aria-label="Paint job" data-chips></div>
       </div>
     </div>
   </section>
 
-  <section class="hr-two" id="together" aria-labelledby="hr-two-head">
-    <div class="hr-wrap">
-      <h2 id="hr-two-head">Two players, one screen. Or eight on your network.</h2>
-      <img class="hr-two__shot" src="img/hr/split.jpg" width="1920" height="1080" alt="Two players racing through the cherry forest on a split screen" loading="lazy">
-      <div class="hr-cols">
-        <p>Split screen works with one keyboard, a keyboard and a controller, or two controllers.</p>
-        <p>On a home network, one player hosts and the race shows up on the other computers by itself.</p>
-        <p>Computer drivers take every free place, so there are always twelve cars on the grid.</p>
+  <section class="hr-drive" id="driving" aria-labelledby="hr-drive-head">
+    <div class="hr-drive__pin">
+      <video data-film="fly2-shibuya" muted loop playsinline preload="none" poster="img/hr/film/fly2-shibuya.jpg" tabindex="-1" aria-hidden="true"></video>
+      <div class="hr-drive__tint"></div>
+      <canvas class="hr-drive__lines" data-lines aria-hidden="true"></canvas>
+      <canvas class="hr-drive__car" data-drive-car aria-hidden="true"></canvas>
+      <div class="hr-wrap hr-drive__in">
+        <h2 id="hr-drive-head">Zero to 700</h2>
+        <div class="hr-drive__steps">
+          <div class="hr-drive__step"><h3>Thrust</h3><p>Hold it down and the car floats off the line. Speed levels go from Cruise to Turbo.</p></div>
+          <div class="hr-drive__step"><h3>Airbrake</h3><p>Each side has its own. Pull one into a corner and the car swings round it. Pull both for a hairpin.</p></div>
+          <div class="hr-drive__step"><h3>Boost pad</h3><p>Cross one for a shove and some nitro. Sit in the slipstream of the car in front to catch it.</p></div>
+          <div class="hr-drive__step"><h3>Nitro</h3><p>You choose when to burn it. Save it for the long straight.</p></div>
+        </div>
       </div>
+      <svg class="hr-dial" viewBox="0 0 100 100" aria-hidden="true">
+        <circle class="hr-dial__face" cx="50" cy="50" r="49"/>
+        <circle class="hr-dial__back" cx="50" cy="50" r="46" pathLength="100"/><circle class="hr-dial__arc" data-arc cx="50" cy="50" r="46" pathLength="100"/>
+        <circle class="hr-dial__back is-tank" cx="50" cy="50" r="26" pathLength="100"/><circle class="hr-dial__tank" data-tank cx="50" cy="50" r="26" pathLength="100"/>
+        <g class="hr-dial__ticks"><line x1="17.5" y1="82.5" x2="21.7" y2="78.3"/><text x="26.3" y="75.3">0</text><line x1="9.4" y1="71.7" x2="12.1" y2="70.3"/><line x1="4.9" y1="59.0" x2="10.8" y2="57.8"/><text x="17.1" y="58.1">100</text><line x1="4.2" y1="45.5" x2="7.2" y2="45.8"/><line x1="7.5" y1="32.4" x2="13.0" y2="34.7"/><text x="19.1" y="38.8">200</text><line x1="14.4" y1="20.8" x2="16.8" y2="22.7"/><line x1="24.4" y1="11.8" x2="27.8" y2="16.7"/><text x="31.4" y="23.7">300</text><line x1="36.6" y1="6.0" x2="37.5" y2="8.9"/><line x1="50.0" y1="4.0" x2="50.0" y2="10.0"/><text x="50.0" y="18.1">400</text><line x1="63.4" y1="6.0" x2="62.5" y2="8.9"/><line x1="75.6" y1="11.8" x2="72.2" y2="16.7"/><text x="68.6" y="23.7">500</text><line x1="85.6" y1="20.8" x2="83.2" y2="22.7"/><line x1="92.5" y1="32.4" x2="87.0" y2="34.7"/><text x="80.9" y="38.8">600</text><line x1="95.8" y1="45.5" x2="92.8" y2="45.8"/><line x1="95.1" y1="59.0" x2="89.2" y2="57.8"/><text x="82.9" y="58.1">700</text><line x1="90.6" y1="71.7" x2="87.9" y2="70.3"/><line x1="82.5" y1="82.5" x2="78.3" y2="78.3"/><text x="73.7" y="75.3">800</text></g>
+        <path class="hr-dial__needle" data-needle d="M49 50 L49.6 7 L50.4 7 L51 50 Z"/>
+        <circle class="hr-dial__hub" cx="50" cy="50" r="19"/><text class="hr-dial__num" data-speed x="50" y="53.5">0</text><text class="hr-dial__unit" x="50" y="60.5">km/h</text>
+      </svg>
     </div>
   </section>
 
-  <section class="hr-drive" id="driving" aria-labelledby="hr-drive-head">
-    <div class="hr-wrap hr-drive__in">
-      <h2 id="hr-drive-head">Hold the turn with an airbrake</h2>
-      <div class="hr-drive__text">
-        <p>Each side of the car has its own airbrake. Pull one into a corner and the car swings round it. Pull both to brake for a hairpin.</p>
-        <p>Boost pads and nitro carry you down the straights, and a car in front leaves a slipstream to sit in. A short driving lesson covers all of it the first time you play.</p>
-        <p>Rivals come in four levels from Easy to Expert. In a time trial you race your own ghost.</p>
+  <section class="hr-two" id="together" aria-labelledby="hr-two-head">
+    <div class="hr-two__pin">
+      <div class="hr-two__kanji" aria-hidden="true" lang="ja">対戦</div>
+      <div class="hr-two__screen">
+        <div class="hr-half"><video data-film="split-1" muted loop playsinline preload="none" poster="img/hr/film/split-1.jpg" tabindex="-1" aria-hidden="true"></video></div>
+        <div class="hr-half"><video data-film="split-2" muted loop playsinline preload="none" poster="img/hr/film/split-2.jpg" tabindex="-1" aria-hidden="true"></video></div>
+      </div>
+      <h2 id="hr-two-head" class="visually-hidden">Race together</h2>
+      <div class="hr-two__say is-first"><h3>Two on one screen</h3><p>One keyboard, a keyboard and a controller, or two controllers.</p></div>
+      <div class="hr-two__say is-last">
+        <h3>Eight on your network</h3><p>One player hosts and the race shows up on the other computers. Computer drivers fill the grid.</p>
+        <ul class="hr-seats">
+          <li class="hr-seat"><canvas aria-hidden="true"></canvas><span>You</span></li>
+          <li class="hr-seat"><canvas aria-hidden="true"></canvas><span>Player 2</span></li>
+          <li class="hr-seat"><canvas aria-hidden="true"></canvas><span>Player 3</span></li>
+          <li class="hr-seat"><canvas aria-hidden="true"></canvas><span>Player 4</span></li>
+          <li class="hr-seat"><canvas aria-hidden="true"></canvas><span>Player 5</span></li>
+          <li class="hr-seat"><canvas aria-hidden="true"></canvas><span>Player 6</span></li>
+          <li class="hr-seat"><canvas aria-hidden="true"></canvas><span>Player 7</span></li>
+          <li class="hr-seat"><canvas aria-hidden="true"></canvas><span>Player 8</span></li>
+          <li class="hr-seat is-bot"><canvas aria-hidden="true"></canvas><span>Computer</span></li>
+          <li class="hr-seat is-bot"><canvas aria-hidden="true"></canvas><span>Computer</span></li>
+          <li class="hr-seat is-bot"><canvas aria-hidden="true"></canvas><span>Computer</span></li>
+          <li class="hr-seat is-bot"><canvas aria-hidden="true"></canvas><span>Computer</span></li>
+        </ul>
       </div>
     </div>
-    <img class="hr-drive__shot" src="img/hr/dash.jpg" width="1920" height="1080" alt="Racing through Shibuya Crossing, with the speed and nitro dials at the bottom right and the track map at the bottom left" loading="lazy">
   </section>
 
   <section class="hr-made" id="made" aria-labelledby="hr-made-head">
-    <div class="hr-wrap hr-made__in">
-      <h2 id="hr-made-head">How it was made</h2>
-      <div>
-        <p>I directed the game and approved every look. Claude Code wrote the code, which builds the whole game when it starts: tracks, scenery, cars and menus.</p>
-        <p>The cars and scenery began as Higgsfield images and 3D models and were finished in Blender. Music, sounds and the voice in the driving lesson come from ElevenLabs.</p>
-        <p>It runs on Unity 6 with ray-traced reflections. The hover physics are written from scratch and run 120 times a second.</p>
-        <a class="hr-link" href="https://github.com/Twedderburn/Hover-Racer">Read the source on GitHub</a>
+    <div class="hr-made__pin">
+      <div class="hr-made__grid" aria-hidden="true"></div><div class="hr-made__stage" aria-hidden="true"></div>
+      <canvas class="hr-made__car" data-made-car role="img" aria-label="A car being built, from wire mesh to finished paint"></canvas>
+      <div class="hr-wrap hr-made__in">
+        <h2 id="hr-made-head">How it was made</h2>
+        <div class="hr-made__steps">
+          <div class="hr-made__step"><h3>Mesh</h3><p>The cars and scenery began as Higgsfield images and 3D models. This one has 12,798 triangles.</p></div>
+          <div class="hr-made__step"><h3>Shape</h3><p>I finished them in Blender, then directed the game and approved every look.</p></div>
+          <div class="hr-made__step"><h3>Paint</h3><p>One body takes twelve paints. Claude Code wrote the code that mixes them, lays the roads and drives the rivals.</p></div>
+          <div class="hr-made__step"><h3>Light</h3><p>Unity 6 adds ray-traced reflections. ElevenLabs made the music, sounds and voice. This car is drawn live by your browser.</p><a class="hr-link" href="https://github.com/Twedderburn/Hover-Racer">Read the source on GitHub</a></div>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="hr-get" id="get" aria-labelledby="hr-get-head">
-    <div class="hr-wrap">
+    <video data-film="fly-satoyama" muted loop playsinline preload="none" poster="img/hr/film/fly-satoyama.jpg" tabindex="-1" aria-hidden="true"></video>
+    <div class="hr-get__tint"></div>
+    <div class="hr-lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <canvas class="hr-get__car" data-start-car aria-hidden="true"></canvas>
+    <div class="hr-wrap hr-get__in">
       <h2 id="hr-get-head">Take a place on the grid</h2>
       <a class="hr-btn hr-btn--big" href="https://github.com/Twedderburn/Hover-Racer/releases/latest/download/HoverRacer-Windows.zip">Download for Windows <span>314 MB</span></a>
-      <div class="hr-cols">
+      <div class="hr-get__notes">
         <p>Extract the whole zip, then run HoverRacer.exe.</p>
         <p>Needs 64-bit Windows and a graphics card with DirectX 12. Ray tracing needs an RTX-class card and can be turned off.</p>
         <p>The file is not signed, so Windows may warn you. Choose More info, then Run anyway.</p>
@@ -1032,6 +1240,6 @@ html:has(.page-racer) { scroll-padding-top: 0; }
 <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(`[data-slot="${k}"]`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
 document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>
 <script src="js/hover-racer-data.js"></script>
-<script src="js/hover-racer.js"></script>
+<script type="module" src="js/hr/page.js"></script>
 </body>
 </html>
