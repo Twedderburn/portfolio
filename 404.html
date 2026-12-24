@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%234f9a4b'/%3E%3Cpath d='M8 9h16v4h-6v11h-4V13H8z' fill='%230d1a10'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@800&family=Hanken+Grotesk:wght@400;600&family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Saira:ital,wdth,wght@1,50,800&family=League+Spartan:wght@800&family=Hanken+Grotesk:wght@400;600&family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');</script>
 <style>
 :root { color-scheme: dark; }
@@ -81,7 +81,10 @@ button, input, select, textarea { font: inherit; }
 .page-pips, .world-pips { --color-paper: var(--pp-paper); --color-paper-2: var(--pp-paper-2); --color-paper-3: var(--pp-paper-3); --color-ink: var(--pp-ink); --color-ink-2: var(--pp-ink-2); --color-muted: var(--pp-muted); --color-rule: var(--pp-rule); --color-accent: var(--pp-gold); --color-accent-ink: var(--pp-accent-ink); --color-focus: var(--pp-focus); --font-head: var(--font-outlier); }
 .page-focus, .world-focus { --color-paper: var(--es-walnut); --color-paper-2: var(--es-mocha); --color-paper-3: var(--es-card); --color-ink: var(--es-ink); --color-ink-2: var(--es-ink-2); --color-muted: var(--es-muted); --color-rule: var(--es-rule); --color-accent: var(--es-sage); --color-accent-ink: var(--es-sage-ink); --color-focus: var(--es-focus); --font-head: var(--font-body); }
 .page-lantern, .world-lantern { --color-paper: var(--ll-paper); --color-paper-2: var(--ll-paper-2); --color-paper-3: var(--ll-paper-3); --color-ink: var(--ll-ink); --color-ink-2: var(--ll-ink-2); --color-muted: var(--ll-muted); --color-rule: var(--ll-rule); --color-accent: var(--ll-amber); --color-accent-ink: var(--ll-amber-ink); --color-focus: var(--ll-focus); --font-head: var(--font-serif); }
-.world-pips, .world-focus, .world-lantern { background: var(--color-paper); color: var(--color-ink); }
+/* Hover Racer's panel is the light one: cherry forest pink */
+.world-racer { --color-paper: #f7dfe4; --color-paper-2: #f0ccd5; --color-paper-3: #e8b9c6; --color-ink: #3a1422; --color-ink-2: #55283a; --color-muted: #6d3f50; --color-rule: #dba9b8; --color-accent: #b3174f; --color-focus: #b3174f; }
+.world-racer .btn--get { color: #fff; }
+.world-racer, .world-pips, .world-focus, .world-lantern { background: var(--color-paper); color: var(--color-ink); }
 
 /* ---------- shared chrome ---------- */
 .skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
@@ -186,6 +189,8 @@ html[data-os="android"] .not-android { display: none; }
 .feature h2 a { text-decoration: none; }
 .feature h2 a:hover { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; }
 .world-pips.feature h2 { color: var(--color-accent); }
+.world-racer.feature h2 { font: italic 800 calc(var(--text-display) * 1.25)/0.85 'Saira', 'Arial Narrow', sans-serif; font-stretch: 50%; }
+.world-racer .media-pips img { image-rendering: auto; }
 .world-focus.feature h2 { letter-spacing: -0.045em; }
 .feature__desc { margin-top: var(--space-md); max-width: 32ch; font-size: var(--text-xl); line-height: 1.35; }
 .feature__facts { margin: var(--space-lg) 0 0; padding: 0; list-style: none; display: grid; gap: var(--space-xs); color: var(--color-ink-2); }
@@ -679,6 +684,7 @@ html:not(.js) .ll-stage, html:not(.js) .ll-help { display: none; }
     <div class="nav">
   <a class="wordmark" href="index.html" aria-label="Tyler Wedderburn, home">Tyler Wedderburn</a>
   <nav aria-label="Pages"><ul class="nav__links">
+    <li><a href="hover-racer.html">Hover Racer</a></li>
     <li><a href="pips-and-peril.html">Pips &amp; Peril</a></li>
     <li><a href="focus-home.html">Focus Home</a></li>
     <li><a href="last-lantern.html">Last Lantern</a></li>
@@ -701,7 +707,7 @@ html:not(.js) .ll-stage, html:not(.js) .ll-help { display: none; }
   <div class="wrap">
     <div class="footer__row">
       <div><p class="footer__name">Tyler Wedderburn</p><p>Manitoba, Canada</p></div>
-      <ul><li><a href="index.html">Home</a></li><li><a href="pips-and-peril.html">Pips &amp; Peril</a></li><li><a href="focus-home.html">Focus Home</a></li><li><a href="last-lantern.html">Last Lantern</a></li></ul>
+      <ul><li><a href="index.html">Home</a></li><li><a href="hover-racer.html">Hover Racer</a></li><li><a href="pips-and-peril.html">Pips &amp; Peril</a></li><li><a href="focus-home.html">Focus Home</a></li><li><a href="last-lantern.html">Last Lantern</a></li></ul>
       <ul><li><a href="mailto:T1D0@pm.me">T1D0@pm.me</a></li><li><a href="https://github.com/Twedderburn">GitHub</a></li></ul>
     </div>
     <p class="footer__note">Pips &amp; Peril screenshots and art come from the game itself. Focus Home screenshots were captured from the 1.7 dev build; every screen shown is also in the public 1.6 release. Last Lantern is in development; its screenshots and demo come from the current prototype.</p>

@@ -1,0 +1,119 @@
+<!--title: Hover Racer, an anti-gravity racing game by Tyler Wedderburn-->
+<!--desc: A free anti-gravity racing game for Windows. Twelve cars, five tracks, split screen and LAN races, made in Unity.-->
+<!--body: page-racer-->
+<!--fonts: racer-->
+<!--og: img/hr/sakura.jpg-->
+<!--css: src/hover-racer.css-->
+<!--js: js/hover-racer.js-->
+<header class="hr-top hr-wrap">@@NAV@@</header>
+
+<main id="main">
+  <section class="hr-hero" aria-labelledby="hr-head">
+    <div class="slats" data-slats role="group" aria-label="Pick a track">
+      <button type="button" data-pick="shibuya" aria-pressed="false" aria-label="Shibuya Crossing"><img src="img/hr/shibuya.jpg" width="1920" height="1080" alt="" fetchpriority="high"></button>
+      <button type="button" data-pick="sakura" aria-pressed="true" aria-label="Sakura Forest"><img src="img/hr/sakura.jpg" width="1920" height="1080" alt="" fetchpriority="high"></button>
+      <button type="button" data-pick="undersea" aria-pressed="false" aria-label="Sunken Shrine"><img src="img/hr/undersea.jpg" width="1920" height="1080" alt=""></button>
+      <button type="button" data-pick="warehouse" aria-pressed="false" aria-label="Warehouse Nine"><img src="img/hr/warehouse.jpg" width="1920" height="1080" alt=""></button>
+      <button type="button" data-pick="satoyama" aria-pressed="false" aria-label="Satoyama Road"><img src="img/hr/satoyama.jpg" width="1920" height="1080" alt=""></button>
+    </div>
+    <div class="hr-wrap hr-hero__row">
+      <h1 id="hr-head">Hover Racer</h1>
+      <div class="hr-hero__say">
+        <p>An anti-gravity racing game for Windows. Twelve cars, five tracks, up to 700 km/h. Free.</p>
+        <div class="hr-actions">
+          <a class="hr-btn" href="https://github.com/Twedderburn/Hover-Racer/releases/latest/download/HoverRacer-Windows.zip">Download for Windows</a>
+          <a class="hr-link" href="#tracks">See the tracks</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hr-tracks" id="tracks" aria-labelledby="hr-tracks-head">
+    <div class="hr-wrap hr-tracks__in">
+      <div class="hr-tracks__list">
+        <h2 id="hr-tracks-head">Five tracks through Japan</h2>
+        <div class="hr-tabs" role="group" aria-label="Track">
+          <button type="button" data-pick="shibuya" aria-pressed="false">Shibuya Crossing <span lang="ja">渋谷</span></button>
+          <button type="button" data-pick="sakura" aria-pressed="true">Sakura Forest <span lang="ja">桜の森</span></button>
+          <button type="button" data-pick="undersea" aria-pressed="false">Sunken Shrine <span lang="ja">海底神社</span></button>
+          <button type="button" data-pick="warehouse" aria-pressed="false">Warehouse Nine <span lang="ja">九番倉庫</span></button>
+          <button type="button" data-pick="satoyama" aria-pressed="false">Satoyama Road <span lang="ja">里山</span></button>
+        </div>
+      </div>
+      <div class="hr-map">
+        <canvas data-map role="img" aria-label="Map of the chosen track with twelve cars driving round it"></canvas>
+        <button type="button" class="hr-pause" data-map-toggle aria-pressed="false">Pause the cars</button>
+      </div>
+      <div class="hr-tracks__facts" aria-live="polite">
+        <p data-track-about>Climbing S-bends, a hairpin, a slow garden climb and a bridge over your own road.</p>
+        <dl>
+          <div><dt>Length</dt><dd data-track-length>10.2 km</dd></div>
+          <div><dt>Flying lap</dt><dd data-track-lap></dd></div>
+          <div><dt>Top to bottom</dt><dd data-track-climb></dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="hr-cars" id="cars" aria-labelledby="hr-cars-head">
+    <img class="hr-cars__shot" data-car src="img/hr/cars/0-0.jpg" width="1600" height="900" alt="Ryusei in Original" loading="lazy">
+    <div class="hr-wrap hr-cars__in">
+      <div>
+        <h2 id="hr-cars-head">Five cars, 61 paint jobs</h2>
+        <div class="hr-tabs" role="group" aria-label="Car" data-bodies></div>
+      </div>
+      <div class="hr-paint">
+        <p data-paint aria-live="polite">Original</p>
+        <div class="hr-chips" role="group" aria-label="Paint job" data-chips></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hr-two" id="together" aria-labelledby="hr-two-head">
+    <div class="hr-wrap">
+      <h2 id="hr-two-head">Two players, one screen. Or eight on your network.</h2>
+      <img class="hr-two__shot" src="img/hr/split.jpg" width="1920" height="1080" alt="Two players racing through the cherry forest on a split screen" loading="lazy">
+      <div class="hr-cols">
+        <p>Split screen works with one keyboard, a keyboard and a controller, or two controllers.</p>
+        <p>On a home network, one player hosts and the race shows up on the other computers by itself.</p>
+        <p>Computer drivers take every free place, so there are always twelve cars on the grid.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="hr-drive" id="driving" aria-labelledby="hr-drive-head">
+    <div class="hr-wrap hr-drive__in">
+      <h2 id="hr-drive-head">Hold the turn with an airbrake</h2>
+      <div class="hr-drive__text">
+        <p>Each side of the car has its own airbrake. Pull one into a corner and the car swings round it. Pull both to brake for a hairpin.</p>
+        <p>Boost pads and nitro carry you down the straights, and a car in front leaves a slipstream to sit in. A short driving lesson covers all of it the first time you play.</p>
+        <p>Rivals come in four levels from Easy to Expert. In a time trial you race your own ghost.</p>
+      </div>
+    </div>
+    <img class="hr-drive__shot" src="img/hr/dash.jpg" width="1920" height="1080" alt="Racing through Shibuya Crossing, with the speed and nitro dials at the bottom right and the track map at the bottom left" loading="lazy">
+  </section>
+
+  <section class="hr-made" id="made" aria-labelledby="hr-made-head">
+    <div class="hr-wrap hr-made__in">
+      <h2 id="hr-made-head">How it was made</h2>
+      <div>
+        <p>I directed the game and approved every look. Claude Code wrote the code, which builds the whole game when it starts: tracks, scenery, cars and menus.</p>
+        <p>The cars and scenery began as Higgsfield images and 3D models and were finished in Blender. Music, sounds and the voice in the driving lesson come from ElevenLabs.</p>
+        <p>It runs on Unity 6 with ray-traced reflections. The hover physics are written from scratch and run 120 times a second.</p>
+        <a class="hr-link" href="https://github.com/Twedderburn/Hover-Racer">Read the source on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="hr-get" id="get" aria-labelledby="hr-get-head">
+    <div class="hr-wrap">
+      <h2 id="hr-get-head">Take a place on the grid</h2>
+      <a class="hr-btn hr-btn--big" href="https://github.com/Twedderburn/Hover-Racer/releases/latest/download/HoverRacer-Windows.zip">Download for Windows <span>@@SIZE@@</span></a>
+      <div class="hr-cols">
+        <p>Extract the whole zip, then run HoverRacer.exe.</p>
+        <p>Needs 64-bit Windows and a graphics card with DirectX 12. Ray tracing needs an RTX-class card and can be turned off.</p>
+        <p>The file is not signed, so Windows may warn you. Choose More info, then Run anyway.</p>
+      </div>
+    </div>
+  </section>
+</main>

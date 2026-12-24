@@ -6,7 +6,10 @@
 .page-pips, .world-pips { --color-paper: var(--pp-paper); --color-paper-2: var(--pp-paper-2); --color-paper-3: var(--pp-paper-3); --color-ink: var(--pp-ink); --color-ink-2: var(--pp-ink-2); --color-muted: var(--pp-muted); --color-rule: var(--pp-rule); --color-accent: var(--pp-gold); --color-accent-ink: var(--pp-accent-ink); --color-focus: var(--pp-focus); --font-head: var(--font-outlier); }
 .page-focus, .world-focus { --color-paper: var(--es-walnut); --color-paper-2: var(--es-mocha); --color-paper-3: var(--es-card); --color-ink: var(--es-ink); --color-ink-2: var(--es-ink-2); --color-muted: var(--es-muted); --color-rule: var(--es-rule); --color-accent: var(--es-sage); --color-accent-ink: var(--es-sage-ink); --color-focus: var(--es-focus); --font-head: var(--font-body); }
 .page-lantern, .world-lantern { --color-paper: var(--ll-paper); --color-paper-2: var(--ll-paper-2); --color-paper-3: var(--ll-paper-3); --color-ink: var(--ll-ink); --color-ink-2: var(--ll-ink-2); --color-muted: var(--ll-muted); --color-rule: var(--ll-rule); --color-accent: var(--ll-amber); --color-accent-ink: var(--ll-amber-ink); --color-focus: var(--ll-focus); --font-head: var(--font-serif); }
-.world-pips, .world-focus, .world-lantern { background: var(--color-paper); color: var(--color-ink); }
+/* Hover Racer's panel is the light one: cherry forest pink */
+.world-racer { --color-paper: #f7dfe4; --color-paper-2: #f0ccd5; --color-paper-3: #e8b9c6; --color-ink: #3a1422; --color-ink-2: #55283a; --color-muted: #6d3f50; --color-rule: #dba9b8; --color-accent: #b3174f; --color-focus: #b3174f; }
+.world-racer .btn--get { color: #fff; }
+.world-racer, .world-pips, .world-focus, .world-lantern { background: var(--color-paper); color: var(--color-ink); }
 
 /* ---------- shared chrome ---------- */
 .skip { position: absolute; left: var(--space-md); top: calc(-1 * var(--space-3xl)); z-index: var(--z-toast); padding: var(--space-xs) var(--space-md); background: var(--color-ink); color: var(--color-paper); }
@@ -111,6 +114,8 @@ html[data-os="android"] .not-android { display: none; }
 .feature h2 a { text-decoration: none; }
 .feature h2 a:hover { text-decoration: underline; text-decoration-thickness: 0.06em; text-underline-offset: 0.12em; }
 .world-pips.feature h2 { color: var(--color-accent); }
+.world-racer.feature h2 { font: italic 800 calc(var(--text-display) * 1.25)/0.85 'Saira', 'Arial Narrow', sans-serif; font-stretch: 50%; }
+.world-racer .media-pips img { image-rendering: auto; }
 .world-focus.feature h2 { letter-spacing: -0.045em; }
 .feature__desc { margin-top: var(--space-md); max-width: 32ch; font-size: var(--text-xl); line-height: 1.35; }
 .feature__facts { margin: var(--space-lg) 0 0; padding: 0; list-style: none; display: grid; gap: var(--space-xs); color: var(--color-ink-2); }
