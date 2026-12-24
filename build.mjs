@@ -16,6 +16,7 @@ const siteUrl = 'https://twedderburn.github.io/portfolio/';
 
 const pages = [
   { file: 'index.html', label: 'Home' },
+  { file: 'hover-racer.html', label: 'Hover Racer' },
   { file: 'pips-and-peril.html', label: 'Pips & Peril' },
   { file: 'focus-home.html', label: 'Focus Home' },
   { file: 'last-lantern.html', label: 'Last Lantern' },
@@ -44,7 +45,8 @@ const footer = `<footer class="footer">
 </footer>`;
 
 const fontSets = {
-  home: 'family=League+Spartan:wght@800&family=Hanken+Grotesk:wght@400;600&family=Pixelify+Sans:wght@600',
+  racer: 'family=League+Spartan:wght@800&family=Hanken+Grotesk:wght@400;600&family=Saira:ital,wdth,wght@0,50..100,400..800;1,50..100,400..800',
+  home: 'family=Saira:ital,wdth,wght@1,50,800&family=League+Spartan:wght@800&family=Hanken+Grotesk:wght@400;600&family=Pixelify+Sans:wght@600',
   pips: 'family=League+Spartan:wght@800&family=Hanken+Grotesk:wght@400;600&family=Pixelify+Sans:wght@600',
   focus: 'family=League+Spartan:wght@800&family=Hanken+Grotesk:wght@400;600',
   lantern: 'family=League+Spartan:wght@800&family=Hanken+Grotesk:wght@400;600&family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Cinzel:wght@600&family=UnifrakturMaguntia',
@@ -161,7 +163,7 @@ for (const p of [...pages, { file: 'last-lantern-mobile.html', active: 'last-lan
   const meta = (k) => (src.match(new RegExp(`<!--${k}: (.*?)-->`)) || [])[1] || '';
   const bodyClass = meta('body');
   const tick = '<svg class="tick" viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  let body = src.replace(/<!--[a-z-]+(: .*?)?-->\n?/g, '').replace('@@NAV@@', nav(p.active || p.file)).replaceAll('@@TICK@@', tick);
+  let body = src.replace(/<!--[a-z-]+(: .*?)?-->\n?/g, '').replace('@@NAV@@', nav(p.active || p.file)).replaceAll('@@TICK@@', tick).replaceAll('@@SIZE@@', '314 MB');
   if (artifact) body = body.replaceAll('href="index.html"', 'href="./"');
   const mobileTo = meta('mobile');
   const phoneGate = mobileTo ? `<script>(function(){try{if(/[?&]full=1/.test(location.search)){sessionStorage.setItem('full-site','1');return}if(sessionStorage.getItem('full-site'))return}catch(e){}var u=navigator.userAgent,d=navigator.userAgentData;var phone=(d&&d.mobile)||/Android.+Mobile|iPhone|iPod|Windows Phone|Mobi/i.test(u)||(matchMedia('(pointer: coarse)').matches&&Math.min(screen.width,screen.height)<600);if(phone)location.replace('${mobileTo}'+location.hash)})();</script>\n<link rel="alternate" media="only screen and (max-width: 640px)" href="${siteUrl}${mobileTo}">\n` : '';
@@ -179,12 +181,12 @@ for (const p of [...pages, { file: 'last-lantern-mobile.html', active: 'last-lan
 <link href="https://fonts.googleapis.com/css2?${fontSets[meta('fonts')]}&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');</script>
 <style>
-${css}
+${css}${meta('css') ? '\n' + read(meta('css')) : ''}
 </style>`;
   const content = `<a class="skip" href="#main">Skip to content</a>
 ${body.trim()}
 ${footer}
-${scripts}`;
+${scripts}${meta('js') ? `\n<script src="js/hover-racer-data.js"></script>\n<script type="module" src="${meta('js')}"></script>` : ''}`;
   const skeletonless = artifact && p.file === 'index.html';
   const html = skeletonless
     ? `${head}\n<script>document.body.classList.add('${bodyClass}');</script>\n${content}\n`
