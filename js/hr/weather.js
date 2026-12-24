@@ -20,7 +20,7 @@ export function weather(canvas) {
       pics = kind.rain ? [] : [0, 1, 2, 3].map((i) => sprite(kind.size * (0.7 + i * 1.1), i === 3 ? 5 : i === 2 ? 1.5 : 0, kind.make));
     },
     draw(dt, rush, px) {
-      const w = canvas.width, h = canvas.height; g.clearRect(0, 0, w, h); if (!kind) return; if (state.paused) dt = 0;
+      const w = canvas.width, h = canvas.height; if (state.light) { if (kind) g.clearRect(0, 0, w, h); kind = null; return; } g.clearRect(0, 0, w, h); if (!kind) return; if (state.paused) dt = 0;
       g.globalCompositeOperation = kind.add ? 'lighter' : 'source-over';
       if (kind.rain) {
         g.lineCap = 'round';
