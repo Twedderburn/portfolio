@@ -3,6 +3,7 @@ import { $, $$, state, scene, film, fit, put, view, span, small, WORLD } from '.
 import { cars } from './garage-door.js';
 import { LIGHTS } from './car.js';
 import { weather } from './weather.js';
+import { magnet, flat } from './magnet.js';
 const panel = $('.racer-panel'), video = $('video', panel), canvas = $('[data-panel-car]'), front = $('[data-panel-weather]'), kanji = $('.racer-panel__kanji'), falls = weather(front);
 let car = null, asked = false, near = 0; falls.set('sakura');
 // Each project stays put while the next slides over it. Where each one lies is worked out once, so scrolling only changes a shade.
@@ -47,3 +48,6 @@ const cave = $('#lantern'), lamp = $('.lantern-lamp'), seen = $('.lantern-lamp s
 cave.addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') { const r = cave.getBoundingClientRect(); hand = [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; } }); cave.addEventListener('pointerleave', () => { hand = null; });
 let tall = 0; const sceneTall = () => tall || (tall = cave.offsetHeight); addEventListener('resize', () => { tall = 0; });
 scene(cave, (p, dt) => { const t = state.time, n = small.matches, home = n ? [0.52 + Math.sin(t * 0.5) * 0.2, 0.26 + Math.sin(t * 0.8) * 0.04] : [0.68 + Math.sin(t * 0.45) * 0.1, 0.47 + Math.sin(t * 0.7) * 0.09], to = hand && !state.paused ? hand : home, k = Math.min(1, dt * 4); lx += (to[0] - lx) * k; ly += (to[1] - ly) * k; const [W] = view(), h = sceneTall(), x = (lx * W).toFixed(1), y = ly * h, mid = h * (n ? 0.27 : 0.5); put(lamp, 'transform', `translate3d(${x}px, ${y.toFixed(1)}px, 0)`); put(seen, 'transform', `translate3d(${-x}px, ${(mid - y).toFixed(1)}px, 0)`); put(halo, 'transform', `translate3d(${x}px, ${y.toFixed(1)}px, 0) scale(${(1 + Math.sin(t * 7) * 0.02 + Math.sin(t * 11.3) * 0.015).toFixed(3)})`); fit(embers, 0.7); sparks.draw(dt, 0.4, state.px); }, () => held(cave));
+
+// One scroll goes to the next project
+magnet(() => { stick(); return [{ y: 0, el: intro }, ...stack.flatMap((s, i) => flat(s, lies[i][0])), ...flat(about)]; });

@@ -1,6 +1,7 @@
 // Five tracks, one after the other: each wipes in along a leaning edge, with its road turning in front of the footage.
 import { $, $$, WORLD, KEYS, tracks, state, scene, setTrack, film, makeFilm, fit, put, clamp, ease, span, mix } from './core.js';
 import { drawMap } from './map.js';
+import { goTo } from './magnet.js';
 const tour = $('.hr-tour'), stack = $('[data-tour-films]'), map = $('[data-map]'), cards = $$('.hr-tour__card'), rail = $$('.hr-tour__rail a'), order = ['shibuya', 'sakura', 'undersea', 'warehouse', 'satoyama'], n = order.length;
 const panes = order.map((k) => { const d = document.createElement('div'), back = document.createElement('div'), video = makeFilm('show-' + k, `img/hr/film/show-${k}.jpg`); back.append(video); d.append(back); stack.append(d); return { d, back, video }; });
 order.forEach((k, i) => {
@@ -8,7 +9,7 @@ order.forEach((k, i) => {
   dd[0].textContent = (t.length / 1000).toFixed(1) + ' km'; dd[1].textContent = Math.floor(t.lap / 60) + ':' + (t.lap % 60).toFixed(1).padStart(4, '0'); dd[2].textContent = t.top + ' km/h'; dd[3].textContent = Math.max(...ys) - Math.min(...ys) + ' m';
 });
 let now = -1, since = 0;
-rail.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); const r = tour.getBoundingClientRect(); scrollTo({ top: scrollY + r.top + ((tour.offsetHeight - innerHeight) * (i + 0.55)) / n, behavior: 'smooth' }); }));
+rail.forEach((a, i) => a.addEventListener('click', (e) => { e.preventDefault(); goTo(tour, i); }));
 scene(tour, (p, dt) => {
   const f = Math.min(n - 0.001, p * n), i = Math.floor(f), part = f - i;
   if (i !== now) { now = i; since = 0; cards.forEach((c, j) => { c.classList.toggle('is-on', j === i); c.inert = j !== i; }); rail.forEach((a, j) => (j === i ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'))); setTrack(order[i]); }
