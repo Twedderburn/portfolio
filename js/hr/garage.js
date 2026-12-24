@@ -24,7 +24,7 @@ scene(room, (p, dt) => {
   if (!car) return;
   if (!held) { yaw += spin * dt; spin += ((state.paused ? 0 : 0.22) - spin) * Math.min(1, dt * 2.2); }
   if (sweep < 9) { sweep += dt * 5.2; if (sweep > 2.8) { sweep = 9; old = null; } } swap = Math.max(0, swap - dt * 1.6);
-  fit(canvas, 2); const c = cars.stand(), wide = canvas.width / canvas.height > 1.1;
+  fit(canvas, 1.75); const c = cars.stand(), wide = canvas.width / canvas.height > 1.1;
   Object.assign(c, { yaw, pitch: 0.2 + state.py * 0.12, dist: (wide ? 7.6 : 10.6) + swap * 4, x: wide ? 0.11 : 0, y: wide ? 0.0 : 0.02, light: LIGHTS.studio, old, sweep: old ? sweep : 9, line: [1, 1, 1], hover: Math.sin(state.time * 1.5) * 0.03, flame: 0.12 + swap, time: state.time, power: mix(1, 0.2, swap), roll: clamp(-spin * 0.02, -0.12, 0.12) });
   cars.draw(canvas, car, c);
 });

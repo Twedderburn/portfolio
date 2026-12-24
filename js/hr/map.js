@@ -16,11 +16,9 @@ export function drawMap(canvas, key, { angle, time, grow = 1, hot = '#ff5c9e', c
   // light falling from the road to the ground shows how high it is
   const order = [...Array(upto).keys()].sort((a, b) => top[b][2] - top[a][2]);
   g.lineCap = 'round';
-  for (const i of order) {
-    const j = (i + 1) % n, a = top[i], b = top[j], f = g.createLinearGradient(0, Math.min(a[1], b[1]), 0, Math.max(low[i][1], low[j][1]) + 0.1);
-    f.addColorStop(0, 'rgba(255,255,255,.26)'); f.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = f; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.lineTo(low[j][0], low[j][1]); g.lineTo(low[i][0], low[i][1]); g.fill();
-  }
-  for (const [wide, paint] of [[9, 'rgba(6,8,18,.55)'], [5.2, '#fff']]) for (const i of order) { const j = (i + 1) % n; g.strokeStyle = paint; g.lineWidth = wide * u * top[i][3]; g.beginPath(); g.moveTo(top[i][0], top[i][1]); g.lineTo(top[j][0], top[j][1]); g.stroke(); }
+  for (let b = 0; b < 4; b++) { g.fillStyle = `rgba(255,255,255,${[0.2, 0.13, 0.07, 0.03][b]})`; g.beginPath(); for (let i = 0; i + 2 <= upto; i += 2) { const j = (i + 2) % n, a = top[i], c = top[j], e = low[i], f = low[j], y = (p, q, k) => p[1] + (q[1] - p[1]) * k; g.moveTo(a[0], y(a, e, b / 4)); g.lineTo(c[0], y(c, f, b / 4)); g.lineTo(c[0], y(c, f, (b + 1) / 4)); g.lineTo(a[0], y(a, e, (b + 1) / 4)); } g.fill(); }
+  // pieces at about the same distance are drawn together
+  for (const [wide, paint] of [[9, 'rgba(6,8,18,.55)'], [5.2, '#fff']]) { g.strokeStyle = paint; for (let q = 0; q < order.length; q += 26) { g.lineWidth = wide * u * top[order[Math.min(order.length - 1, q + 13)]][3]; g.beginPath(); for (const i of order.slice(q, q + 26)) { const j = (i + 1) % n; g.moveTo(top[i][0], top[i][1]); g.lineTo(top[j][0], top[j][1]); } g.stroke(); } }
   if (grow < 1) return null;
   const at = (part) => { const f = (((part % 1) + 1) % 1) * n, i = Math.floor(f) % n, j = (i + 1) % n, e = f - Math.floor(f); return [0, 1, 2, 3].map((x) => top[i][x] + (top[j][x] - top[i][x]) * e); };
   let me = null;
