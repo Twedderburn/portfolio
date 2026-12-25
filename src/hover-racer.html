@@ -1,185 +1,141 @@
 <!--title: Hover Racer, an anti-gravity racing game by Tyler Wedderburn-->
-<!--desc: A free anti-gravity racing game for Windows. Twelve cars, five tracks, split screen and LAN races, made in Unity.-->
+<!--desc: A free anti-gravity racing game for Windows. Five cars, five tracks, split screen and LAN races, made in Unity.-->
 <!--body: page-racer-->
 <!--fonts: racer-->
-<!--og: img/hr/sakura.jpg-->
+<!--og: img/hr/share.jpg-->
 <!--css: src/hover-racer.css-->
 <!--js: js/hr/page.js-->
-<div class="hr-shutter" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><b data-shutter-sign lang="ja"></b></div>
+<div class="hr-tube" aria-hidden="true"></div>
 <button type="button" class="hr-still" data-pause>Pause motion</button>
-<header class="hr-top hr-wrap">@@NAV@@</header>
+<header class="hr-top"><div class="hr-wrap">@@NAV@@</div></header>
 
 <main id="main">
   <section class="hr-hero" aria-labelledby="hr-head">
     <div class="hr-hero__pin">
-      <div class="hr-hero__film" data-hero-film><img src="img/hr/film/fly-sakura.jpg" width="1280" height="720" alt="" fetchpriority="high"></div>
-      <div class="hr-hero__tint"></div>
-      <p class="hr-hero__kanji" data-hero-kanji lang="ja" aria-hidden="true">桜の森</p>
-      <h1 id="hr-head" aria-label="Hover Racer"><span aria-hidden="true">Hover</span> <span aria-hidden="true">Racer</span></h1>
-      <canvas class="hr-hero__car" data-hero-car aria-hidden="true"></canvas>
-      <canvas class="hr-hero__weather" data-weather aria-hidden="true"></canvas>
-      <div class="hr-hero__foot hr-wrap">
-        <div class="hr-hero__say">
-          <p>An anti-gravity racing game for Windows. Twelve cars, five tracks, up to 700 km/h. Free.</p>
-          <a class="hr-btn" href="https://github.com/Twedderburn/Hover-Racer/releases/latest/download/HoverRacer-Windows.zip">Download for Windows</a>
+      <div class="hr-hero__pic">
+        <svg class="hr-bend" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="s-red" pathLength="1" d="M-900 518.0H561.1L1024.6 -908.6"/><path class="s-orange" pathLength="1" d="M-900 554.0H587.2L1050.8 -872.6"/><path class="s-yellow" pathLength="1" d="M-900 590.0H613.4L1076.9 -836.6"/><path class="s-teal" pathLength="1" d="M-900 626.0H639.5L1103.1 -800.6"/><path class="s-blue" pathLength="1" d="M-900 662.0H665.7L1129.2 -764.6"/></svg>
+        <nav class="hr-card hr-menu" aria-label="On this page"><ul>
+          <li><a href="#tracks" class="is-on">Tracks</a></li><li><a href="#cars">Cars</a></li><li><a href="#driving">Driving</a></li><li><a href="#together">Multiplayer</a></li><li><a href="#made">How it was made</a></li><li><a href="#get">Download</a></li>
+        </ul></nav>
+        <div class="hr-title">
+          <h1 id="hr-head">Hover Racer</h1>
+          <p class="hr-title__grade" aria-hidden="true">High grade</p>
+          <p class="hr-title__say">A free anti-gravity racing game for Windows. Race eleven rivals over five tracks, at up to 700&nbsp;km/h.</p>
+          <a class="hr-btn" href="https://github.com/Twedderburn/Hover-Racer/releases/latest/download/HoverRacer-Windows.zip">Download <span>@@SIZE@@</span></a>
         </div>
-        <div class="hr-picks" role="group" aria-label="Pick a track">
-        <button type="button" data-pick="shibuya" aria-pressed="false"><img src="img/hr/film/show-shibuya-t.jpg" width="320" height="180" alt=""><span>Shibuya Crossing</span></button>
-        <button type="button" data-pick="sakura" aria-pressed="true"><img src="img/hr/film/show-sakura-t.jpg" width="320" height="180" alt=""><span>Sakura Forest</span></button>
-        <button type="button" data-pick="undersea" aria-pressed="false"><img src="img/hr/film/show-undersea-t.jpg" width="320" height="180" alt=""><span>Sunken Shrine</span></button>
-        <button type="button" data-pick="warehouse" aria-pressed="false"><img src="img/hr/film/show-warehouse-t.jpg" width="320" height="180" alt=""><span>Warehouse Nine</span></button>
-        <button type="button" data-pick="satoyama" aria-pressed="false"><img src="img/hr/film/show-satoyama-t.jpg" width="320" height="180" alt=""><span>Satoyama Road</span></button>
-        </div>
+        <canvas class="hr-hero__car" data-hero-car aria-hidden="true"></canvas>
+        <p class="hr-hero__tape" aria-hidden="true">T-120</p>
       </div>
+      <i class="hr-hero__beam" aria-hidden="true"></i>
     </div>
   </section>
 
   <section class="hr-tour" id="tracks" aria-labelledby="hr-tour-head">
     <div class="hr-tour__pin">
-      <div class="hr-tour__films" data-tour-films aria-hidden="true"></div>
-      <div class="hr-tour__tint"></div>
-      <h2 id="hr-tour-head">Five tracks</h2>
-      <canvas class="hr-tour__map" data-map role="img" aria-label="A turning model of the track's road with twelve cars on it"></canvas>
-      <article class="hr-tour__card" data-of="shibuya">
-        <p class="hr-tour__kanji" lang="ja" aria-hidden="true">渋谷</p>
+      <div class="hr-bar"><h2 id="hr-tour-head">Tracks</h2>
+        <nav class="hr-bar__pick" data-rail aria-label="Tracks"><a href="#tracks">Shibuya</a><a href="#tracks">Sakura</a><a href="#tracks">Shrine</a><a href="#tracks">Warehouse</a><a href="#tracks">Satoyama</a></nav>
+      </div>
+      <div class="hr-run" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <article class="hr-card hr-tour__card" data-of="shibuya">
+        <p class="hr-kanji" lang="ja" aria-hidden="true">渋谷</p>
         <h3>Shibuya Crossing</h3>
-        <p>A hairpin, a loop, a wall ride, a long drop and a run round the city blocks.</p>
-        <dl><div><dt>Length</dt><dd></dd></div><div><dt>Flying lap</dt><dd></dd></div><div><dt>Top speed</dt><dd></dd></div><div><dt>Top to bottom</dt><dd></dd></div></dl>
+        <dl><div><dt>Length</dt><dd></dd></div><div><dt>Lap</dt><dd></dd></div><div><dt>Top speed</dt><dd></dd></div><div><dt>Climb</dt><dd></dd></div></dl>
+        <p>Neon city at night. A hairpin, a loop, a wall ride and a long drop.</p>
+        <ol aria-label="Landmarks, in driving order"><li><button type="button" data-land="0">Giant screens</button></li><li><button type="button" data-land="1">Neon gate</button></li><li><button type="button" data-land="2">Red tower</button></li><li><button type="button" data-land="3">Ferris wheel</button></li><li><button type="button" data-land="4">Suspension bridge</button></li><li><button type="button" data-land="5">Overhead trains</button></li></ol>
       </article>
-      <article class="hr-tour__card" data-of="sakura">
-        <p class="hr-tour__kanji" lang="ja" aria-hidden="true">桜の森</p>
+      <article class="hr-card hr-tour__card" data-of="sakura">
+        <p class="hr-kanji" lang="ja" aria-hidden="true">桜の森</p>
         <h3>Sakura Forest</h3>
-        <p>Climbing S-bends, a hairpin, a slow garden climb and a bridge over your own road.</p>
-        <dl><div><dt>Length</dt><dd></dd></div><div><dt>Flying lap</dt><dd></dd></div><div><dt>Top speed</dt><dd></dd></div><div><dt>Top to bottom</dt><dd></dd></div></dl>
+        <dl><div><dt>Length</dt><dd></dd></div><div><dt>Lap</dt><dd></dd></div><div><dt>Top speed</dt><dd></dd></div><div><dt>Climb</dt><dd></dd></div></dl>
+        <p>Climbing S-bends, a slow garden climb and a bridge over your own road.</p>
+        <ol aria-label="Landmarks, in driving order"><li><button type="button" data-land="0">Bamboo wood</button></li><li><button type="button" data-land="1">Pagoda</button></li><li><button type="button" data-land="2">Red bridges</button></li><li><button type="button" data-land="3">Yellow field</button></li><li><button type="button" data-land="4">Blue hills</button></li><li><button type="button" data-land="5">Castle</button></li></ol>
       </article>
-      <article class="hr-tour__card" data-of="undersea">
-        <p class="hr-tour__kanji" lang="ja" aria-hidden="true">海底神社</p>
+      <article class="hr-card hr-tour__card" data-of="undersea">
+        <p class="hr-kanji" lang="ja" aria-hidden="true">海底神社</p>
         <h3>Sunken Shrine</h3>
+        <dl><div><dt>Length</dt><dd></dd></div><div><dt>Lap</dt><dd></dd></div><div><dt>Top speed</dt><dd></dd></div><div><dt>Climb</dt><dd></dd></div></dl>
         <p>A dive to the sea floor, a loop, one huge left and a trench hairpin.</p>
-        <dl><div><dt>Length</dt><dd></dd></div><div><dt>Flying lap</dt><dd></dd></div><div><dt>Top speed</dt><dd></dd></div><div><dt>Top to bottom</dt><dd></dd></div></dl>
+        <ol aria-label="Landmarks, in driving order"><li><button type="button" data-land="0">Shrine gate</button></li><li><button type="button" data-land="1">Sunken ship</button></li><li><button type="button" data-land="2">Jellyfish</button></li><li><button type="button" data-land="3">Pyramid</button></li><li><button type="button" data-land="4">Smoking vents</button></li><li><button type="button" data-land="5">Steam train</button></li></ol>
       </article>
-      <article class="hr-tour__card" data-of="warehouse">
-        <p class="hr-tour__kanji" lang="ja" aria-hidden="true">九番倉庫</p>
+      <article class="hr-card hr-tour__card" data-of="warehouse">
+        <p class="hr-kanji" lang="ja" aria-hidden="true">九番倉庫</p>
         <h3>Warehouse Nine</h3>
-        <p>A lap of the whole site: two halls, the container port and the loading bays.</p>
-        <dl><div><dt>Length</dt><dd></dd></div><div><dt>Flying lap</dt><dd></dd></div><div><dt>Top speed</dt><dd></dd></div><div><dt>Top to bottom</dt><dd></dd></div></dl>
+        <dl><div><dt>Length</dt><dd></dd></div><div><dt>Lap</dt><dd></dd></div><div><dt>Top speed</dt><dd></dd></div><div><dt>Climb</dt><dd></dd></div></dl>
+        <p>A military base at sunset. Two halls, the container port and the loading bays.</p>
+        <ol aria-label="Landmarks, in driving order"><li><button type="button" data-land="0">Submarine</button></li><li><button type="button" data-land="1">Fuel tanks</button></li><li><button type="button" data-land="2">Aircraft bunkers</button></li><li><button type="button" data-land="3">Battle tanks</button></li><li><button type="button" data-land="4">Cargo planes</button></li><li><button type="button" data-land="5">Radar domes</button></li></ol>
       </article>
-      <article class="hr-tour__card" data-of="satoyama">
-        <p class="hr-tour__kanji" lang="ja" aria-hidden="true">里山</p>
+      <article class="hr-card hr-tour__card" data-of="satoyama">
+        <p class="hr-kanji" lang="ja" aria-hidden="true">里山</p>
         <h3>Satoyama Road</h3>
-        <p>A steep climb, a long ridge straight, five quick bends and a run round the village.</p>
-        <dl><div><dt>Length</dt><dd></dd></div><div><dt>Flying lap</dt><dd></dd></div><div><dt>Top speed</dt><dd></dd></div><div><dt>Top to bottom</dt><dd></dd></div></dl>
+        <dl><div><dt>Length</dt><dd></dd></div><div><dt>Lap</dt><dd></dd></div><div><dt>Top speed</dt><dd></dd></div><div><dt>Climb</dt><dd></dd></div></dl>
+        <p>A steep climb, a long ridge, five quick bends and a run round the village.</p>
+        <ol aria-label="Landmarks, in driving order"><li><button type="button" data-land="0">Train viaduct</button></li><li><button type="button" data-land="1">Wind turbines</button></li><li><button type="button" data-land="2">Dam</button></li><li><button type="button" data-land="3">Sunflowers</button></li><li><button type="button" data-land="4">Thatched village</button></li><li><button type="button" data-land="5">Balloons</button></li></ol>
       </article>
-      <nav class="hr-tour__rail" aria-label="Tracks">
-        <a href="#tracks">Shibuya Crossing</a>
-        <a href="#tracks">Sakura Forest</a>
-        <a href="#tracks">Sunken Shrine</a>
-        <a href="#tracks">Warehouse Nine</a>
-        <a href="#tracks">Satoyama Road</a>
-      </nav>
+      <div class="hr-tv hr-tour__tv"><div class="hr-tv__in" data-tour-films></div><canvas class="hr-tv__snow" data-snow aria-hidden="true"></canvas><canvas class="hr-tour__map" data-map role="img" aria-label="Map of the track with its six landmarks and twelve cars"></canvas><p class="hr-tour__now" data-place aria-hidden="true"></p></div>
     </div>
   </section>
 
   <section class="hr-garage" id="cars" aria-labelledby="hr-garage-head">
-    <div class="hr-garage__lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <p class="hr-garage__name" data-garage-name aria-hidden="true"></p>
-    <canvas class="hr-garage__car" data-garage-car tabindex="0" role="img" aria-label="The chosen car in 3D. Drag it, or use the left and right arrow keys, to turn it."></canvas>
-    <div class="hr-wrap hr-garage__in">
-      <div>
-        <h2 id="hr-garage-head">Five cars, 61 paint jobs</h2>
-        <div class="hr-tabs" role="group" aria-label="Car" data-bodies></div>
-        <p class="hr-garage__about" data-about></p>
-      </div>
-      <div class="hr-paint">
-        <p data-paint aria-live="polite"></p>
-        <div class="hr-chips" role="group" aria-label="Paint job" data-chips></div>
-      </div>
-    </div>
+    <div class="hr-bar"><h2 id="hr-garage-head">Cars</h2><div class="hr-bar__pick hr-tabs" data-bodies role="group" aria-label="Choose a car"></div></div>
+    <div class="hr-run" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="hr-garage__head"><h3 data-garage-name>Hayate</h3><p class="hr-kanji" data-garage-kanji lang="ja" aria-hidden="true">疾風</p><p class="hr-garage__about" data-about aria-live="polite"></p></div>
+    <canvas class="hr-garage__car" data-garage-car tabindex="0" role="img" aria-label="The chosen car. Drag, or press the left and right arrow keys, to turn it."></canvas>
+    <div class="hr-garage__foot"><p class="hr-paint"><b data-paint aria-live="polite"></b> <span data-count></span></p><div class="hr-chips" data-chips role="group" aria-label="Choose the paint"></div></div>
   </section>
 
   <section class="hr-drive" id="driving" aria-labelledby="hr-drive-head">
     <div class="hr-drive__pin">
-      <video data-film="fly2-shibuya" muted loop playsinline preload="none" poster="img/hr/film/fly2-shibuya.jpg" tabindex="-1" aria-hidden="true"></video>
-      <div class="hr-drive__tint"></div>
-      <div class="hr-drive__glow"></div>
-      <canvas class="hr-drive__lines" data-lines aria-hidden="true"></canvas>
-      <canvas class="hr-drive__car" data-drive-car aria-hidden="true"></canvas>
-      <div class="hr-wrap hr-drive__in">
-        <h2 id="hr-drive-head">Zero to 700</h2>
-        <div class="hr-drive__steps">
-          <div class="hr-drive__step"><h3>Thrust</h3><p>Hold it down and the car floats off the line. Speed levels go from Cruise to Turbo.</p></div>
-          <div class="hr-drive__step"><h3>Airbrake</h3><p>Each side has its own. Pull one into a corner and the car swings round it. Pull both for a hairpin.</p></div>
-          <div class="hr-drive__step"><h3>Boost pad</h3><p>Cross one for a shove and some nitro. Sit in the slipstream of the car in front to catch it.</p></div>
-          <div class="hr-drive__step"><h3>Nitro</h3><p>You choose when to burn it. Save it for the long straight.</p></div>
-        </div>
+      <video data-film="fly2-shibuya" poster="img/hr/film/fly2-shibuya.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
+      <div class="hr-drive__glow"></div><canvas class="hr-drive__lines" data-lines aria-hidden="true"></canvas><canvas class="hr-drive__car" data-drive-car aria-hidden="true"></canvas>
+      <h2 id="hr-drive-head">Zero to 700</h2>
+      <div class="hr-drive__steps">
+        <div class="hr-card hr-drive__step"><h3>Thrust</h3><p>Hold it down and the car floats off the line. Pick your pace: Cruise, Sport or Turbo.</p></div>
+        <div class="hr-card hr-drive__step"><h3>Airbrake</h3><p>One on each side. Tap one for a corner, pull both for a hairpin.</p></div>
+        <div class="hr-card hr-drive__step"><h3>Boost pad</h3><p>A shove forward and a little nitro. Tuck in behind a rival and the slipstream does the rest.</p></div>
+        <div class="hr-card hr-drive__step"><h3>Nitro</h3><p>You choose when to burn it.</p></div>
       </div>
-      <div class="hr-dial" aria-hidden="true"><svg viewBox="0 0 100 100">
-        <circle class="hr-dial__face" cx="50" cy="50" r="49"/>
-        <circle class="hr-dial__back" cx="50" cy="50" r="46" pathLength="100"/>
-        <circle class="hr-dial__back is-tank" cx="50" cy="50" r="26" pathLength="100"/>
-        <g class="hr-dial__ticks"><line x1="17.5" y1="82.5" x2="21.7" y2="78.3"/><text x="26.3" y="75.3">0</text><line x1="9.4" y1="71.7" x2="12.1" y2="70.3"/><line x1="4.9" y1="59.0" x2="10.8" y2="57.8"/><text x="17.1" y="58.1">100</text><line x1="4.2" y1="45.5" x2="7.2" y2="45.8"/><line x1="7.5" y1="32.4" x2="13.0" y2="34.7"/><text x="19.1" y="38.8">200</text><line x1="14.4" y1="20.8" x2="16.8" y2="22.7"/><line x1="24.4" y1="11.8" x2="27.8" y2="16.7"/><text x="31.4" y="23.7">300</text><line x1="36.6" y1="6.0" x2="37.5" y2="8.9"/><line x1="50.0" y1="4.0" x2="50.0" y2="10.0"/><text x="50.0" y="18.1">400</text><line x1="63.4" y1="6.0" x2="62.5" y2="8.9"/><line x1="75.6" y1="11.8" x2="72.2" y2="16.7"/><text x="68.6" y="23.7">500</text><line x1="85.6" y1="20.8" x2="83.2" y2="22.7"/><line x1="92.5" y1="32.4" x2="87.0" y2="34.7"/><text x="80.9" y="38.8">600</text><line x1="95.8" y1="45.5" x2="92.8" y2="45.8"/><line x1="95.1" y1="59.0" x2="89.2" y2="57.8"/><text x="82.9" y="58.1">700</text><line x1="90.6" y1="71.7" x2="87.9" y2="70.3"/><line x1="82.5" y1="82.5" x2="78.3" y2="78.3"/><text x="73.7" y="75.3">800</text></g>
-      </svg><canvas data-dial></canvas><p class="hr-dial__num"><b data-speed>0</b>km/h</p></div>
+      <div class="hr-speed" aria-hidden="true"><b data-speed>0</b><span class="hr-speed__run" data-run><i></i><i></i><i></i><i></i><i></i></span><span class="hr-speed__unit">km/h</span><span class="hr-speed__fuel" data-fuel><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></div>
     </div>
   </section>
 
   <section class="hr-two" id="together" aria-labelledby="hr-two-head">
     <div class="hr-two__pin">
-      <div class="hr-two__kanji" aria-hidden="true" lang="ja">対戦</div>
-      <div class="hr-two__screen">
-        <div class="hr-half"><video data-film="split-1" muted loop playsinline preload="none" poster="img/hr/film/split-1.jpg" tabindex="-1" aria-hidden="true"></video></div>
-        <div class="hr-half"><video data-film="split-2" muted loop playsinline preload="none" poster="img/hr/film/split-2.jpg" tabindex="-1" aria-hidden="true"></video></div>
-      </div>
-      <h2 id="hr-two-head" class="visually-hidden">Race together</h2>
-      <div class="hr-two__say is-first"><h3>Two on one screen</h3><p>One keyboard, a keyboard and a controller, or two controllers.</p></div>
-      <div class="hr-two__say is-last">
-        <h3>Eight on your network</h3><p>One player hosts and the race shows up on the other computers. Computer drivers fill the grid.</p>
-        <ul class="hr-seats">
-          <li class="hr-seat"><canvas aria-hidden="true"></canvas><span>You</span></li>
-          <li class="hr-seat"><canvas aria-hidden="true"></canvas><span>Player 2</span></li>
-          <li class="hr-seat"><canvas aria-hidden="true"></canvas><span>Player 3</span></li>
-          <li class="hr-seat"><canvas aria-hidden="true"></canvas><span>Player 4</span></li>
-          <li class="hr-seat"><canvas aria-hidden="true"></canvas><span>Player 5</span></li>
-          <li class="hr-seat"><canvas aria-hidden="true"></canvas><span>Player 6</span></li>
-          <li class="hr-seat"><canvas aria-hidden="true"></canvas><span>Player 7</span></li>
-          <li class="hr-seat"><canvas aria-hidden="true"></canvas><span>Player 8</span></li>
-          <li class="hr-seat is-bot"><canvas aria-hidden="true"></canvas><span>Computer</span></li>
-          <li class="hr-seat is-bot"><canvas aria-hidden="true"></canvas><span>Computer</span></li>
-          <li class="hr-seat is-bot"><canvas aria-hidden="true"></canvas><span>Computer</span></li>
-          <li class="hr-seat is-bot"><canvas aria-hidden="true"></canvas><span>Computer</span></li>
-        </ul>
-      </div>
+      <div class="hr-bar"><h2 id="hr-two-head">Multiplayer</h2></div>
+      <div class="hr-run" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="hr-tv hr-two__screen"><div class="hr-tv__in"><div class="hr-half"><video data-film="split-1" poster="img/hr/film/split-1.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div><div class="hr-half"><video data-film="split-2" poster="img/hr/film/split-2.jpg" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video></div></div></div>
+      <div class="hr-card hr-two__say is-first"><h3>Two on one screen</h3><p>One keyboard, a keyboard and a controller, or two controllers.</p></div>
+      <div class="hr-two__say is-last"><h3>Eight on your network</h3><p>One player hosts and the race shows up on the other computers. Computer drivers fill the grid.</p>
+        <div class="hr-card hr-list"><p class="hr-list__top"><b>Players</b><span>8 / 8</span></p><ol class="hr-seats"><li class="hr-seat"><canvas aria-hidden="true"></canvas><b>1</b><span>You</span></li><li class="hr-seat"><canvas aria-hidden="true"></canvas><b>2</b><span>Player 2</span></li><li class="hr-seat"><canvas aria-hidden="true"></canvas><b>3</b><span>Player 3</span></li><li class="hr-seat"><canvas aria-hidden="true"></canvas><b>4</b><span>Player 4</span></li><li class="hr-seat"><canvas aria-hidden="true"></canvas><b>5</b><span>Player 5</span></li><li class="hr-seat"><canvas aria-hidden="true"></canvas><b>6</b><span>Player 6</span></li><li class="hr-seat"><canvas aria-hidden="true"></canvas><b>7</b><span>Player 7</span></li><li class="hr-seat"><canvas aria-hidden="true"></canvas><b>8</b><span>Player 8</span></li><li class="hr-seat is-bot"><canvas aria-hidden="true"></canvas><b>9</b><span>Computer</span></li><li class="hr-seat is-bot"><canvas aria-hidden="true"></canvas><b>10</b><span>Computer</span></li><li class="hr-seat is-bot"><canvas aria-hidden="true"></canvas><b>11</b><span>Computer</span></li><li class="hr-seat is-bot"><canvas aria-hidden="true"></canvas><b>12</b><span>Computer</span></li></ol></div></div>
     </div>
   </section>
 
   <section class="hr-made" id="made" aria-labelledby="hr-made-head">
     <div class="hr-made__pin">
       <div class="hr-made__grid" aria-hidden="true"></div><div class="hr-made__stage" aria-hidden="true"></div>
-      <canvas class="hr-made__car" data-made-car role="img" aria-label="A car being built, from wire mesh to finished paint"></canvas>
-      <div class="hr-wrap hr-made__in">
-        <h2 id="hr-made-head">How it was made</h2>
-        <div class="hr-made__steps">
-          <div class="hr-made__step"><h3>Mesh</h3><p>The cars and scenery began as Higgsfield images and 3D models. This one has 12,798 triangles.</p></div>
-          <div class="hr-made__step"><h3>Shape</h3><p>I finished them in Blender, then directed the game and approved every look.</p></div>
-          <div class="hr-made__step"><h3>Paint</h3><p>One body takes twelve paints. Claude Code wrote the code that mixes them, lays the roads and drives the rivals.</p></div>
-          <div class="hr-made__step"><h3>Light</h3><p>Unity 6 adds ray-traced reflections. ElevenLabs made the music, sounds and voice. This car is drawn live by your browser.</p><a class="hr-link" href="https://github.com/Twedderburn/Hover-Racer">Read the source on GitHub</a></div>
-        </div>
+      <canvas class="hr-made__car" data-made-car aria-hidden="true"></canvas>
+      <h2 id="hr-made-head">How it was made</h2><p class="hr-made__tape" data-counter aria-hidden="true">0:00:00</p>
+      <div class="hr-made__steps">
+        <div class="hr-made__step"><h3>Mesh</h3><p>The cars began as Tripo 3D models. This one is cut down to @@TRIS@@ triangles for your browser.</p></div>
+        <div class="hr-made__step"><h3>Shape</h3><p>I directed the game and approved every look. The cars and the landmarks were finished in Blender.</p></div>
+        <div class="hr-made__step"><h3>Paint</h3><p>One body takes twelve paints. Claude Code wrote the paint mixing, the roads and the rivals’ driving.</p></div>
+        <div class="hr-made__step"><h3>Light</h3><p>Unity 6 adds ray-traced reflections. ElevenLabs made the music, engines and voice. This car is drawn live by your browser. <a class="hr-link" href="https://github.com/Twedderburn/Hover-Racer">Read the source on GitHub</a></p></div>
       </div>
     </div>
   </section>
 
   <section class="hr-get" id="get" aria-labelledby="hr-get-head">
-    <video data-film="fly-satoyama" muted loop playsinline preload="none" poster="img/hr/film/fly-satoyama.jpg" tabindex="-1" aria-hidden="true"></video>
-    <div class="hr-get__tint"></div>
+    <svg class="hr-bend hr-bend--flip" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path class="s-red" pathLength="1" d="M-900 518.0H650.4L1400.4 -781.0"/><path class="s-orange" pathLength="1" d="M-900 554.0H671.2L1421.2 -745.0"/><path class="s-yellow" pathLength="1" d="M-900 590.0H692.0L1442.0 -709.0"/><path class="s-teal" pathLength="1" d="M-900 626.0H712.7L1462.7 -673.0"/><path class="s-blue" pathLength="1" d="M-900 662.0H733.5L1483.5 -637.0"/></svg>
     <div class="hr-lamps" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-    <canvas class="hr-get__car" data-start-car aria-hidden="true"></canvas>
-    <div class="hr-wrap hr-get__in">
-      <h2 id="hr-get-head">Take a place on the grid</h2>
-      <a class="hr-btn hr-btn--big" href="https://github.com/Twedderburn/Hover-Racer/releases/latest/download/HoverRacer-Windows.zip">Download for Windows <span>@@SIZE@@</span></a>
-      <div class="hr-get__notes">
-        <p>Extract the whole zip, then run HoverRacer.exe.</p>
-        <p>Needs 64-bit Windows and a graphics card with DirectX 12. Ray tracing needs an RTX-class card and can be turned off.</p>
-        <p>The file is not signed, so Windows may warn you. Choose More info, then Run anyway.</p>
-      </div>
+    <div class="hr-get__in hr-wrap">
+      <div class="hr-get__say"><h2 id="hr-get-head">Press play</h2>
+        <a class="hr-btn hr-btn--big" href="https://github.com/Twedderburn/Hover-Racer/releases/latest/download/HoverRacer-Windows.zip">Download for Windows <span>@@SIZE@@</span></a></div>
+      <div class="hr-cassette" aria-hidden="true"><div class="hr-cassette__label"><b>Hover Racer</b><span>Side A</span><div class="hr-cassette__run"><i></i><i></i><i></i><i></i><i></i></div><div class="hr-cassette__window"><svg class="hr-reel" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="48" fill="#111"/><circle r="34" fill="#f7eeda"/><g fill="#111"><rect x="-5" y="-34" width="10" height="15" transform="rotate(0)"/><rect x="-5" y="-34" width="10" height="15" transform="rotate(60)"/><rect x="-5" y="-34" width="10" height="15" transform="rotate(120)"/><rect x="-5" y="-34" width="10" height="15" transform="rotate(180)"/><rect x="-5" y="-34" width="10" height="15" transform="rotate(240)"/><rect x="-5" y="-34" width="10" height="15" transform="rotate(300)"/></g></svg><div class="hr-cassette__film"><video data-film="race-satoyama" poster="img/hr/film/race-satoyama.jpg" muted loop playsinline preload="none" tabindex="-1"></video></div><svg class="hr-reel" viewBox="-50 -50 100 100" aria-hidden="true"><circle r="48" fill="#111"/><circle r="34" fill="#f7eeda"/><g fill="#111"><rect x="-5" y="-34" width="10" height="15" transform="rotate(0)"/><rect x="-5" y="-34" width="10" height="15" transform="rotate(60)"/><rect x="-5" y="-34" width="10" height="15" transform="rotate(120)"/><rect x="-5" y="-34" width="10" height="15" transform="rotate(180)"/><rect x="-5" y="-34" width="10" height="15" transform="rotate(240)"/><rect x="-5" y="-34" width="10" height="15" transform="rotate(300)"/></g></svg></div></div><i class="hr-cassette__foot"></i></div>
+      <ul class="hr-card hr-get__notes">
+        <li><b>Start it</b> Extract the whole zip, then run HoverRacer.exe.</li>
+        <li><b>Needs</b> 64-bit Windows and a graphics card with DirectX 12. Ray tracing needs an RTX-class card and can be turned off.</li>
+        <li><b>Windows warning</b> The file is not signed. Choose More info, then Run anyway.</li>
+      </ul>
     </div>
+    <canvas class="hr-get__car" data-start-car aria-hidden="true"></canvas>
   </section>
 </main>

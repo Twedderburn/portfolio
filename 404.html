@@ -14,7 +14,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%234f9a4b'/%3E%3Cpath d='M8 9h16v4h-6v11h-4V13H8z' fill='%230d1a10'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Saira:ital,wdth,wght@1,50,800&family=League+Spartan:wght@800&family=Hanken+Grotesk:wght@400;600&family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Saira:ital,wdth,wght@0,125,600;1,125,900&family=League+Spartan:wght@800&family=Hanken+Grotesk:wght@400;600&family=Pixelify+Sans:wght@600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js');</script>
 <style>
 :root { color-scheme: dark; }
@@ -671,28 +671,27 @@ html:not(.js) .ll-stage, html:not(.js) .ll-help { display: none; }
   .footer__note { margin-top: var(--space-lg); }
 }
 
-/* Hover Racer's panel: footage, lettering, a live car and petals, one in front of the other */
-.racer-panel { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; isolation: isolate; background: #3a1422; color: #fff; display: grid; --color-focus: #fff; }
-.racer-panel__film, .racer-panel__car, .racer-panel__weather { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
-.racer-panel__film video { width: 100%; height: 100%; object-fit: cover; display: block; transform: scale(1.06); will-change: transform; }
-.racer-panel__film::after { content: ""; position: absolute; inset: 0; background: linear-gradient(82deg, rgb(58 20 34 / .92), rgb(58 20 34 / .45) 45%, transparent 66%), linear-gradient(to top, rgb(58 20 34 / .7), transparent 40%); }
-.racer-panel__kanji { position: absolute; right: -2vw; top: 4vh; margin: 0; max-width: none; font: 900 min(27vw, 46vh)/1 "Hiragino Sans", "Yu Gothic", "Noto Sans JP", sans-serif; white-space: nowrap; color: transparent; -webkit-text-stroke: 2px rgb(255 255 255 / .5); }
-.racer-panel__in { position: relative; align-self: end; width: 100%; padding-block: 5rem clamp(2.5rem, 7vh, 5rem); }
-.racer-panel .feature__kind { color: #fff; margin: 0 0 .75rem; }
-.racer-panel h2 { margin: 0; font: italic 800 min(17vw, 34vh)/.8 "Saira", "Arial Narrow", sans-serif; font-stretch: 50%; letter-spacing: -.01em; width: max-content; max-width: 100%; }
-.racer-panel h2 a { color: #fff; text-decoration: none; } .racer-panel h2 a::after { content: ""; position: absolute; inset: 0 0 -100vh; }
-.racer-panel__desc { max-width: 38ch; margin: 1.5rem 0 1.75rem; font: 400 1.25rem/1.45 var(--font-body); color: #fff; }
-.racer-panel__go { display: flex; flex-wrap: wrap; gap: 14px; position: relative; z-index: 2; width: max-content; max-width: 100%; }
-.racer-btn { display: inline-flex; align-items: center; gap: .6em; min-height: 58px; padding: .4rem 2rem; background: #ff6f9f; color: #2b0914; font: italic 800 1.3125rem "Saira", "Arial Narrow", sans-serif; font-stretch: 70%; text-decoration: none; clip-path: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%); transition: background-color .2s, transform .15s; }
-.racer-btn.is-quiet { background: #fff; color: #3a1422; } .racer-btn span { font-weight: 500; } .racer-btn:hover { background: #ffd1de; } .racer-btn:active { transform: translateY(2px); } .racer-btn:focus-visible { outline: 0; text-decoration: underline; text-decoration-thickness: 3px; }
-@media (max-width: 60rem) { .racer-panel h2 { font-size: min(34vw, 21vh); width: min-content; } .racer-panel__kanji { font-size: 44vw; } .racer-panel__in { padding-bottom: 5.25rem; } .racer-panel__film::after { background: linear-gradient(to top, rgb(58 20 34 / .96) 42%, rgb(58 20 34 / .5) 72%, transparent); } .racer-btn { width: 100%; justify-content: center; } .racer-panel__go { width: 100%; } }
+/* Hover Racer's panel: an 80s tape box. The race is on the television, the car has left it. */
+.racer-panel { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; isolation: isolate; background: radial-gradient(90% 90% at 60% 45%, #f7eeda, #f4ead3 70%, #eaddc0); color: #111; display: grid; grid-template-columns: minmax(0, 1fr); --color-focus: #1c4fa0; font-family: "Saira", "Arial Black", sans-serif; }
+.racer-panel::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; background: repeating-linear-gradient(rgb(30 20 0 / .07) 0 1px, transparent 1px 3px); }
+.racer-panel__bend, .racer-panel__car { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; } .racer-panel__bend path { fill: none; stroke-width: 40.6; } .racer-panel .s-red { stroke: #e4261b; } .racer-panel .s-orange { stroke: #f26a1b; } .racer-panel .s-yellow { stroke: #f9b61a; } .racer-panel .s-teal { stroke: #12a08a; } .racer-panel .s-blue { stroke: #1c4fa0; }
+.racer-panel__tv { position: absolute; right: clamp(1.25rem, 4vw, 4.5rem); top: 31vh; width: min(47vw, 88vh); aspect-ratio: 16 / 10; border: clamp(6px, .8vw, 14px) solid #111; border-radius: clamp(16px, 2vw, 34px); background: #111; overflow: hidden; } .racer-panel__tv video { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: clamp(8px, 1.1vw, 20px); }
+.racer-panel__in { position: relative; z-index: 4; align-self: stretch; width: 100%; padding-block: clamp(2.25rem, 6vh, 4rem) clamp(2.5rem, 8vh, 5rem); display: flex; flex-direction: column; pointer-events: none; } .racer-panel__in :is(a, p) { pointer-events: auto; }
+.racer-panel .feature__kind { order: 2; font: 700 clamp(1.25rem, 1.8vw, 2rem)/1 "Saira", sans-serif; font-stretch: 125%; color: #e4261b; margin: clamp(1.5rem, 3.4vh, 2.5rem) 0 0; letter-spacing: 0; text-transform: none; }
+.racer-panel h2 { margin: 0; font: italic 900 min(10.4vw, 21vh)/.84 "Saira", "Arial Black", sans-serif; font-stretch: 125%; letter-spacing: -.02em; text-transform: uppercase; white-space: nowrap; width: max-content; max-width: 100%; }
+.racer-panel h2 a { color: #111; text-decoration: none; } .racer-panel h2 a::after { content: ""; position: absolute; inset: 0 0 -100vh; }
+.racer-panel__desc { order: 3; width: min(31rem, 36vw); margin: auto 0 2.25rem; padding: 1.5rem 1.75rem; background: #fff; border: 6px solid #111; border-radius: 14px; font: 600 clamp(1.0625rem, 1.2vw, 1.3125rem)/1.65 "Saira", sans-serif; font-stretch: 112%; color: #111; }
+.racer-panel__go { order: 4; display: flex; flex-wrap: wrap; gap: 14px; position: relative; z-index: 2; width: max-content; max-width: 100%; }
+.racer-btn { display: inline-flex; align-items: center; gap: .6em; min-height: 58px; padding: .4rem 1.5rem; border-radius: 8px; background: #111; color: #f9b61a; font: italic 900 clamp(1.0625rem, 1.25vw, 1.375rem)/1.1 "Saira", "Arial Black", sans-serif; font-stretch: 125%; text-transform: uppercase; text-decoration: none; transition: background-color .15s, color .15s, transform .15s; }
+.racer-btn.is-quiet { background: #fff; color: #111; box-shadow: inset 0 0 0 5px #111; } .racer-btn span { white-space: nowrap; font-style: normal; font-weight: 600; font-size: .8em; } .racer-btn:hover { background: #e4261b; color: #fff; } .racer-btn:active { transform: translateY(2px); } .racer-btn:focus-visible { outline: 3px solid #1c4fa0; outline-offset: 3px; }
+@media (max-width: 60rem) { .racer-panel h2 { font-size: min(17.5vw, 12vh); width: min-content; white-space: normal; } .racer-panel__tv { left: 5vw; right: 5vw; width: auto; top: calc(min(29.4vw, 20.2vh) + 6.8rem); aspect-ratio: 16 / 10; } .racer-panel__desc { width: 100%; padding: 1rem 1.1rem; border-width: 5px; margin-bottom: 1.5rem; line-height: 1.55; } .racer-panel__in { padding-bottom: 5.25rem; } .racer-btn { width: 100%; justify-content: center; font-size: 1rem; padding-inline: 1rem; } .racer-panel__go { width: 100%; } }
 
 /* Opening the game's page from here: the picture grows and the name moves into its place */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
-  .racer-panel__film, .hr-hero__film { view-transition-name: racer-film; } .racer-panel h2, .page-racer h1 { view-transition-name: racer-name; }
-  ::view-transition-group(racer-film), ::view-transition-group(racer-name) { animation-duration: .7s; animation-timing-function: cubic-bezier(.3, .8, .2, 1); }
-  ::view-transition-group(racer-name) { z-index: 2; } ::view-transition-old(racer-film), ::view-transition-new(racer-film) { height: 100%; object-fit: cover; }
+  .racer-panel h2, .page-racer h1 { view-transition-name: racer-name; }
+  ::view-transition-group(racer-name) { animation-duration: .7s; animation-timing-function: cubic-bezier(.3, .8, .2, 1); }
+  ::view-transition-group(racer-name) { z-index: 2; }
 }
 
 /* ---------- the home page in layers ---------- */
@@ -706,11 +705,11 @@ html:not(.js) .ll-stage, html:not(.js) .ll-help { display: none; }
 .strip img, .strip video { position: absolute; top: -4%; left: -32%; width: 164%; height: 108%; max-width: none; object-fit: cover; transform: skewX(9deg) scale(1.04); will-change: transform; transition: filter .4s; }
 .strip--pips img { image-rendering: pixelated; object-position: 42% 50%; } .strip--focus { background: #2a211a; } .strip--focus img { object-position: 50% 0; } .strip--lantern img { object-position: 38% 50%; }
 .strip span { position: absolute; left: 0; right: 0; top: 50%; transform: skewX(9deg); text-align: center; color: #fff; font: 700 clamp(1.25rem, 2.4vw, 2.5rem)/1 var(--font-head); text-shadow: 0 2px 18px rgb(0 0 0 / .8); opacity: 0; transition: opacity .3s; }
-.strip--racer span { font: italic 800 clamp(1.75rem, 3.6vw, 3.75rem)/1 "Saira", sans-serif; font-stretch: 50%; } .strip--pips span { font-family: var(--font-outlier); } .strip--focus span { font-family: var(--font-body); } .strip--lantern span { font-family: var(--font-serif); }
+.strip--racer { background: #f4ead3; } .strip--racer span { font: italic 900 clamp(1.25rem, 2.2vw, 2.4rem)/.95 "Saira", sans-serif; font-stretch: 125%; text-transform: uppercase; color: #111; text-shadow: none; top: 9rem; } .strip--pips span { font-family: var(--font-outlier); } .strip--focus span { font-family: var(--font-body); } .strip--lantern span { font-family: var(--font-serif); }
 .strip:hover, .strip:focus-visible { flex-grow: 1.9; } .strip:hover span, .strip:focus-visible span { opacity: 1; } .strip:hover :is(img, video), .strip:focus-visible :is(img, video) { filter: brightness(.7); } .strip:focus-visible { outline: 4px solid #fff; outline-offset: -8px; }
 @media (hover: none) { .strip span { opacity: 1; } }
 .intro__band { position: absolute; inset: auto 0 0; padding-top: 5vw; background: var(--color-field); clip-path: polygon(0 5vw, 100% 0, 100% 100%, 0 100%); }
-.page-home .intro__body { padding-block: clamp(.75rem, 2.5vh, 1.75rem) clamp(1.5rem, 5vh, 3rem); gap: var(--space-md); } .page-home .intro__line { max-width: 62ch; }
+.page-home .intro__body { padding-block: clamp(.75rem, 2.5vh, 1.75rem) clamp(1.5rem, 5vh, 3rem); gap: clamp(1.25rem, 3vh, 2rem); } .page-home .intro__line { max-width: 62ch; line-height: 1.55; }
 @media (prefers-reduced-motion: no-preference) {
   .strip { animation: strip-in .8s calc(var(--i, 0) * 90ms) cubic-bezier(.1, .8, .2, 1) backwards; } .strip:nth-child(2) { --i: 1; --from: 105%; } .strip:nth-child(3) { --i: 2; } .strip:nth-child(4) { --i: 3; --from: 105%; }
   @keyframes strip-in { from { transform: skewX(-9deg) translateY(var(--from, -105%)); } }
