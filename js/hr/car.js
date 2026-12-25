@@ -1,7 +1,7 @@
 // Draws the game's cars. One WebGL picture is shared by every car on the page; each place on the page gets a copy.
 // Axes as in Blender: x to the side, y to the back of the car, z up.
 const BASE = 'img/hr/3d/', IDS = ['car', 'hayate', 'tetsu', 'tsubame', 'kuma'];
-const JETS = [[0.34, -0.21, 2.2, 1], [0.37, -0.26, 2.15, 1.1], [0.1, -0.35, 2.2, 0.8], [0.13, -0.07, 2.2, 0.9], [0.11, -0.51, 2.15, 0.8]];
+const JETS = [[0.36, -0.2, 2.22, 1], [0.36, -0.2, 2.22, 1], [0.13, -0.34, 2.2, 0.8], [0.19, 0.04, 2.28, 1], [0.1, -0.47, 2.25, 0.7]];
 const FINISH = { gloss: [0, 0.86, 0.75], metal: [0.75, 0.8, 0.8], matte: [0.1, 0.42, 0] }; // metal, smooth, clear coat
 
 const hex = (h) => [1, 3, 5].map((i) => (parseInt(h.slice(i, i + 2), 16) / 255) ** 2.2);
@@ -12,6 +12,7 @@ export const LIGHTS = {
   undersea: light('#2b94b8', '#14607e', '#052330', '#69f0ff', '#1f7fd0', '#c9fbff', 1.3),
   warehouse: light('#4b3a2b', '#c98a4b', '#1b130d', '#ffb35c', '#ff7a2a', '#fff0d8', 1.5),
   satoyama: light('#7c95bd', '#f3b06a', '#232b17', '#ffd48a', '#ffb347', '#ffe9c2', 1.35),
+  paper: light('#f6f1e6', '#d9cfba', '#8a7c62', '#ffffff', '#fff1d8', '#ffffff', 1.35),
   studio: light('#191b2b', '#2a2340', '#0a0913', '#38d9ff', '#ff3f8e', '#ffffff', 1.7),
 };
 

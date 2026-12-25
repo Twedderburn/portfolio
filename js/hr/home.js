@@ -1,11 +1,11 @@
-// The Hover Racer panel on the home page: the car leans with the pointer and flies through the petals.
+// The Hover Racer panel on the home page: a race on the television, and the car that has just left it.
 import { $, $$, state, scene, film, fit, put, view, span, small, WORLD } from './core.js';
 import { cars } from './garage-door.js';
 import { LIGHTS } from './car.js';
 import { weather } from './weather.js';
 import { magnet, flat } from './magnet.js';
-const panel = $('.racer-panel'), video = $('video', panel), canvas = $('[data-panel-car]'), front = $('[data-panel-weather]'), kanji = $('.racer-panel__kanji'), falls = weather(front);
-let car = null, asked = false, near = 0; falls.set('sakura');
+const panel = $('.racer-panel'), video = $('video', panel), canvas = $('[data-panel-car]');
+let car = null, asked = false, near = 0;
 // Each project stays put while the next slides over it. Where each one lies is worked out once, so scrolling only changes a shade.
 const stack = $$('#projects > section'), list = $('#projects'), about = $('.about-band'); let lies = [], size = '';
 const shades = stack.map((s) => { const d = document.createElement('div'); d.className = 'shade'; s.append(d); return d; });
@@ -18,17 +18,16 @@ const stick = () => {
 const held = (el) => { stick(); return lies[stack.indexOf(el)]; };
 addEventListener('scroll', cover, { passive: true });
 
-panel.addEventListener('enter', async () => { panel.seen = true; film(video, !panel.under); if (cars && !asked) { asked = true; car = await cars.load(0, 4).catch(() => null); } }); panel.addEventListener('leave', () => { panel.seen = false; film(video, false); });
+panel.addEventListener('enter', async () => { panel.seen = true; film(video, !panel.under); if (cars && !asked) { asked = true; car = await cars.load(0, 0).catch(() => null); } }); panel.addEventListener('leave', () => { panel.seen = false; film(video, false); });
 const go = $('.racer-btn', panel); let rev = 0, want = 0; go.addEventListener('pointerenter', () => { want = 1; }); go.addEventListener('pointerleave', () => { want = 0; });
 scene(panel, (p, dt) => {
   const { px, py, time } = state; near = Math.min(1, near + dt / 1.2); rev += (want - rev) * Math.min(1, dt * 5); const a = 1 - (1 - near) ** 3;
-  put(video, 'transform', `translate3d(${(px * -22).toFixed(1)}px, ${(py * -14).toFixed(1)}px, 0) scale(1.07)`); put(kanji, 'transform', `translate3d(${(px * 34).toFixed(1)}px, ${(py * 20 + (p - 0.5) * -80).toFixed(1)}px, 0)`);
-  if (car) { fit(canvas); const wide = canvas.width / canvas.height > 1; cars.draw(canvas, car, { ...cars.stand(), yaw: 0.72 + (1 - a) * 1.2 + (p - 0.5) * 0.9 + px * 0.5, pitch: 0.16 + py * 0.1, roll: px * -0.14, dist: wide ? 7.6 : 12, fov: 34, x: wide ? 0.2 : 0.04, y: wide ? -0.03 : 0.31, hover: Math.sin(time * 1.7) * 0.035, light: LIGHTS.sakura, flame: 0.25 + rev * 1.1 + (1 - a), fire: rev > 0.5 ? [1, 0.16, 0.75] : WORLD.sakura.fire, time, shadow: 0.85 }); }
-  fit(front, 0.8); falls.draw(dt, 1 + rev * 3, px);
+  put(video, 'transform', `translate3d(${(px * -10).toFixed(1)}px, ${(py * -6).toFixed(1)}px, 0) scale(1.05)`);
+  if (car) { fit(canvas); const wide = canvas.width / canvas.height > 1; cars.draw(canvas, car, { ...cars.stand(), yaw: 1.02 + (1 - a) * 1.1 + (p - 0.5) * 0.5 + px * 0.3, pitch: 0.14 + py * 0.08, roll: px * -0.1, dist: (wide ? 12.2 : 14) - rev * 0.6, fov: 28, x: wide ? 0.13 : 0.02, y: wide ? -0.14 : 0.105, hover: Math.sin(time * 1.7) * 0.035, light: LIGHTS.paper, mirror: false, shadow: 0.55, flame: rev * 1.2 + (1 - a), fire: [1, 0.45, 0.12], time }); }
 }, () => held(panel));
 
 // The strips behind the name
-const intro = $('.intro'), strip = $('.strip video'); intro.addEventListener('enter', () => film(strip, true)); intro.addEventListener('leave', () => film(strip, false));
+const intro = $('.intro');
 const strips = $$('.strip :is(img, video)'); scene(intro, () => { const t = `skewX(9deg) translate3d(${(state.px * -34).toFixed(1)}px, ${(state.py * -20).toFixed(1)}px, 0) scale(1.04)`; strips.forEach((x) => put(x, 'transform', t)); });
 
 // Tabbing back into a project that lies under another brings it to the front
