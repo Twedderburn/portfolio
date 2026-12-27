@@ -45,7 +45,7 @@ html:has(.page-racer) { scroll-padding-top: 0; scrollbar-color: #888 #111; backg
 
 /* 1. The main menu */
 .hr-hero { position: relative; height: 200vh; height: 200svh; margin-top: calc(var(--bar) * -1); background: #000; }
-:is(.hr-hero, .hr-tour, .hr-drive, .hr-two, .hr-made) > div { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+:is(.hr-hero, .hr-tour, .hr-drive, .hr-two) > div { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
 .hr-hero__pic { position: absolute; inset: 0; background: radial-gradient(90% 90% at 60% 45%, var(--cream), var(--paper) 70%, #eaddc0); overflow: hidden; }
 .hr-hero__beam { position: absolute; left: 0; right: 0; top: calc(50% - 2px); height: 4px; background: #fff; box-shadow: 0 0 30px 8px #fff; opacity: 0; }
 .hr-menu { position: absolute; left: var(--side); top: calc(var(--bar) + 5.5vh); width: min(29vw, 29rem); padding: clamp(12px, 1.2vw, 20px); border-top-width: calc(var(--edge) + 14px); border-image: none; box-shadow: inset 0 10px 0 var(--red); padding-top: calc(clamp(12px, 1.2vw, 20px) + 12px); }
@@ -101,11 +101,6 @@ html:has(.page-racer) { scroll-padding-top: 0; scrollbar-color: #888 #111; backg
 .hr-list { margin-top: clamp(1rem, 2.6vh, 1.75rem); overflow: hidden; } .hr-list__top { display: flex; justify-content: space-between; max-width: none !important; padding: .5em .9em .45em; background: var(--red); color: #fff; } .hr-list__top b { font-style: italic; font-weight: 900; font-stretch: 125%; text-transform: uppercase; }
 .hr-seats { display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(6, auto); grid-auto-flow: column; padding: .5rem !important; } .hr-seat { position: relative; display: flex; align-items: center; gap: .7em; height: min(7vh, 66px); padding: 0 .7em; border-radius: 5px; opacity: 0; transform: translateX(-14px); transition: opacity .25s, transform .3s; font-weight: 700; font-size: clamp(1rem, 1.1vw, 1.25rem); } .hr-seat.is-on { opacity: 1; transform: none; } .hr-seat b { width: 1.3em; font-weight: 600; color: var(--deep-red); } .hr-seat canvas { position: absolute; right: .3em; top: 0; height: 100%; aspect-ratio: 36 / 19; } .hr-seat.is-bot { color: #6d6455; } .hr-seat:first-child { background: var(--ink); color: var(--yellow); } .hr-seat:first-child b { color: #fff; }
 
-/* 6. How it was made: on the television, on tape */
-.hr-made { position: relative; height: 460vh; height: 460svh; background: #000; color: #fff; } .hr-made__pin { background: #0b1220; } .hr-made__grid { position: absolute; inset: 0; background: linear-gradient(rgb(120 170 220 / .13) 1px, transparent 1px) 0 0 / 100% 60px, linear-gradient(90deg, rgb(120 170 220 / .13) 1px, transparent 1px) 0 0 / 60px 100%; }
-.hr-made__stage { position: absolute; inset: 0; opacity: 0; background: radial-gradient(60% 60% at 62% 45%, #4a1d16, #16090a 70%); } .hr-made__car { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hr-made h2 { position: absolute; left: var(--side); top: clamp(1.6rem, 5vh, 3.25rem); font-size: clamp(1.5rem, 2.6vw, 3rem); } .page-racer .hr-made__tape { position: absolute; right: var(--side); top: clamp(1.6rem, 5vh, 3.25rem); font: 700 clamp(1.25rem, 2vw, 2.25rem)/1 var(--hr-face); font-stretch: 125%; font-variant-numeric: tabular-nums; } .hr-made__tape::before { content: ''; display: inline-block; margin-right: .5em; border-left: .72em solid #fff; border-block: .4em solid transparent; }
-.hr-made__steps { position: absolute; left: var(--side); bottom: 42vh; } .hr-made__step { position: absolute; top: 0; width: min(35vw, 31rem); opacity: 0; visibility: hidden; clip-path: inset(0 100% 0 0); transition: opacity .3s, clip-path .6s cubic-bezier(.2, .8, .2, 1), visibility 0s .4s; } .hr-made__step.is-on { opacity: 1; visibility: visible; clip-path: inset(-10% -10% -10% -10%); transition-delay: .1s, .1s, 0s; } .hr-made__step h3 { font-size: clamp(3rem, 7.4vw, 8.5rem); } .page-racer .hr-made__step p { margin-top: 1.75rem; }
 
 /* 7. Press play */
 .hr-get { position: relative; min-height: 100vh; min-height: 100svh; overflow: hidden; background: var(--paper); isolation: isolate; display: grid; align-items: center; }
@@ -117,7 +112,7 @@ html:has(.page-racer) { scroll-padding-top: 0; scrollbar-color: #888 #111; backg
 .hr-cassette__run { position: absolute; inset: 30% 0 12%; display: grid; grid-template-rows: repeat(5, 1fr); } .hr-cassette__window { position: absolute; left: 11%; right: 11%; top: 36%; bottom: 18%; display: flex; align-items: center; justify-content: space-between; gap: 4%; padding: 0 3.4%; border-radius: 99px; background: #1b1b1d; } .hr-reel { flex: none; height: 74%; aspect-ratio: 1; animation: reel 5s linear infinite; } .hr-cassette__film { flex: 1; height: 78%; border-radius: 8px; overflow: hidden; background: #000; }
 .hr-cassette__foot { position: absolute; left: 20%; right: 20%; bottom: 0; height: 13%; background: #101012; clip-path: polygon(4% 0, 96% 0, 100% 100%, 0 100%); } @keyframes reel { to { transform: rotate(-360deg); } }
 
-.no-3d :is(.hr-garage__car, .hr-seat canvas, .hr-made__car) { display: none; } .hr-garage__still { position: absolute; right: 8%; bottom: 12vh; width: 64%; height: 56%; object-fit: contain; }
+.no-3d :is(.hr-garage__car, .hr-seat canvas) { display: none; } .hr-garage__still { position: absolute; right: 8%; bottom: 12vh; width: 64%; height: 56%; object-fit: contain; }
 .is-still .hr-reel { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .page-racer * { animation: none !important; transition-duration: .01s !important; } }
 
@@ -134,7 +129,6 @@ html:has(.page-racer) { scroll-padding-top: 0; scrollbar-color: #888 #111; backg
   .hr-garage { min-height: 600px; } .hr-garage__head { flex-wrap: wrap; top: 8rem; gap: .25rem .9rem; } .hr-garage__head h3 { font-size: 14vw; } .hr-garage__about { width: 100%; margin: .25rem 0 0 !important; max-width: none !important; } .hr-garage .hr-run { top: 43vh; height: 20vh; } .hr-garage__car { inset: 20vh 0 auto; height: 60vh; } .hr-garage__foot { right: var(--side); bottom: 5rem; } .hr-chips { flex-wrap: wrap; } .hr-chips button { flex: 0 0 calc((100% - 30px) / 6); min-height: 44px; }
   .hr-drive__step { width: calc(100vw - 2 * var(--side)); } .hr-drive__steps { top: 11vh; } .hr-speed { width: 92vw; --h: 17vw; height: 17vw; bottom: 17vh; }
   .hr-two__screen { width: calc(100vw - 2 * var(--side)); aspect-ratio: 4 / 3; top: 4.6rem; } .hr-two__say.is-first { right: var(--side); bottom: 14vh; } .hr-two__say.is-last { left: var(--side); width: auto; top: 5.2rem; } .hr-seat { height: 6.6svh; font-size: .9375rem; padding-left: .5em; gap: .35em; } .hr-seat canvas { height: 62%; top: 19%; right: 0; }
-  .hr-made__steps { bottom: auto; top: 13vh; } .hr-made__step { width: calc(100vw - 2 * var(--side)); } .hr-made__tape { display: none !important; } .hr-made__step h3 { font-size: 13vw; }
   .hr-get__in { grid-template-columns: minmax(0, 1fr); padding-block: 6.5rem 8rem; } .hr-get__notes { grid-template-columns: 1fr; } .hr-lamps { right: auto; left: var(--side); } .page-racer .hr-get__car { display: none; } .hr-btn--big { font-size: 1.0625rem; padding-inline: 1em; }
 }
 /* Short phones: the list needs the room more than the sentence does */
