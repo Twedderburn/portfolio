@@ -19,7 +19,6 @@ const pages = [
   { file: 'hover-racer.html', label: 'Hover Racer' },
   { file: 'pips-and-peril.html', label: 'Pips & Peril' },
   { file: 'focus-home.html', label: 'Focus Home' },
-  { file: 'last-lantern.html', label: 'Last Lantern' },
 ];
 const homeHref = artifact ? './' : 'index.html';
 const href = (f) => (f === 'index.html' ? homeHref : f);
@@ -40,7 +39,7 @@ const footer = `<footer class="footer">
       <ul>${pages.map((p) => `<li><a href="${href(p.file)}">${p.label.replace('&', '&amp;')}</a></li>`).join('')}</ul>
       <ul><li><a href="mailto:T1D0@pm.me">T1D0@pm.me</a></li><li><a href="https://github.com/Twedderburn">GitHub</a></li></ul>
     </div>
-    <p class="footer__note">Pips &amp; Peril screenshots and art come from the game itself. Focus Home screenshots were captured from the 1.7 dev build; every screen shown is also in the public 1.6 release. Last Lantern is in development; its screenshots and demo come from the current prototype.</p>
+    <p class="footer__note">Pips &amp; Peril screenshots and art come from the game itself. Focus Home screenshots were captured from the 1.7 dev build; every screen shown is also in the public 1.6 release.</p>
   </div>
 </footer>`;
 
@@ -49,7 +48,6 @@ const fontSets = {
   home: 'family=Saira:ital,wdth,wght@0,125,600;1,125,900&family=League+Spartan:wght@800&family=Hanken+Grotesk:wght@400;600&family=Pixelify+Sans:wght@600',
   pips: 'family=League+Spartan:wght@800&family=Hanken+Grotesk:wght@400;600&family=Pixelify+Sans:wght@600',
   focus: 'family=League+Spartan:wght@800&family=Hanken+Grotesk:wght@400;600',
-  lantern: 'family=League+Spartan:wght@800&family=Hanken+Grotesk:wght@400;600&family=EB+Garamond:ital,wght@0,500;0,600;1,500&family=Cinzel:wght@600&family=UnifrakturMaguntia',
 };
 
 const scripts = `<script>
@@ -157,7 +155,7 @@ const scripts = `<script>
 <script>window.hallmarkSlots = (m) => { for (const [k, v] of Object.entries(m)) { const s = document.querySelector(\`[data-slot="\${k}"]\`); if (!s) continue; const im = new Image(); im.src = typeof v === 'string' ? v : v.src; im.alt = (typeof v === 'object' && v.alt) || s.dataset.alt || ''; s.querySelectorAll(':scope > img').forEach((o) => o.remove()); s.prepend(im); } };
 document.querySelectorAll('[data-slot] img').forEach((i) => { if (i.complete && !i.naturalWidth) i.remove(); else i.addEventListener('error', () => i.remove(), { once: true }); });</script>`;
 
-for (const p of [...pages, { file: 'last-lantern-mobile.html', active: 'last-lantern.html' }, { file: '404.html' }]) {
+for (const p of [...pages, { file: '404.html' }]) {
   if (artifact && p.file === '404.html') continue;
   const src = read('src/' + p.file);
   const meta = (k) => (src.match(new RegExp(`<!--${k}: (.*?)-->`)) || [])[1] || '';
@@ -165,10 +163,8 @@ for (const p of [...pages, { file: 'last-lantern-mobile.html', active: 'last-lan
   const tick = '<svg class="tick" viewBox="0 0 24 24" role="img" aria-label="Included"><path d="M5 12.5l4.5 4.5L19 7" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg>';
   let body = src.replace(/<!--[a-z-]+(: .*?)?-->\n?/g, '').replace('@@NAV@@', nav(p.active || p.file)).replaceAll('@@TICK@@', tick).replaceAll('@@SIZE@@', '521 MB');
   if (artifact) body = body.replaceAll('href="index.html"', 'href="./"');
-  const mobileTo = meta('mobile');
-  const phoneGate = mobileTo ? `<script>(function(){try{if(/[?&]full=1/.test(location.search)){sessionStorage.setItem('full-site','1');return}if(sessionStorage.getItem('full-site'))return}catch(e){}var u=navigator.userAgent,d=navigator.userAgentData;var phone=(d&&d.mobile)||/Android.+Mobile|iPhone|iPod|Windows Phone|Mobi/i.test(u)||(matchMedia('(pointer: coarse)').matches&&Math.min(screen.width,screen.height)<600);if(phone)location.replace('${mobileTo}'+location.hash)})();</script>\n<link rel="alternate" media="only screen and (max-width: 640px)" href="${siteUrl}${mobileTo}">\n` : '';
   const canonical = meta('canonical') ? `<link rel="canonical" href="${siteUrl}${meta('canonical')}">\n` : '';
-  const head = `${phoneGate}${canonical}${meta('base') ? `<base href="${meta('base')}">\n` : ''}<title>${meta('title').replace('&', '&amp;')}</title>
+  const head = `${canonical}${meta('base') ? `<base href="${meta('base')}">\n` : ''}<title>${meta('title').replace('&', '&amp;')}</title>
 <meta name="description" content="${meta('desc').replace(/&/g, '&amp;')}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${meta('title').replace('&', '&amp;')}">

@@ -1,8 +1,7 @@
 // The Hover Racer panel on the home page: a race on the television, and the car that has just left it.
-import { $, $$, state, scene, film, fit, put, view, span, small, WORLD } from './core.js';
+import { $, $$, state, scene, film, fit, put, view, span } from './core.js';
 import { cars } from './garage-door.js';
 import { LIGHTS } from './car.js';
-import { weather } from './weather.js';
 import { magnet, flat } from './magnet.js';
 const panel = $('.racer-panel'), video = $('video', panel), canvas = $('[data-panel-car]');
 let car = null, asked = false, near = 0;
@@ -42,11 +41,6 @@ enterRoom(0); scene(pips, (p, dt) => { put(court, 'transform', `translate3d(${(s
 const focus = $('#focus'), phones = $$('.focus-phones span'), clock = $('[data-clock]'), DEEP = [0.35, 0.6, 1.25, 0.9]; let minute = '';
 scene(focus, (p, dt, s) => { put(clock, 'transform', `translate3d(${(state.px * -40).toFixed(1)}px, 0, 0)`); const d = new Date(), t = (d.getHours() % 12 || 12) + ':' + String(d.getMinutes()).padStart(2, '0'); if (t !== minute) clock.textContent = minute = t; const up = s.top / view()[1]; phones.forEach((x, i) => { const k = DEEP[i]; put(x, 'transform', `translate3d(${(state.px * 60 * k).toFixed(1)}px, ${(up * 420 * k + Math.sin(state.time * 0.8 + i * 1.9) * 12 * k + state.py * 34 * k).toFixed(1)}px, 0) rotate(${([7, -8, 5, -3][i] + state.px * 3 * k).toFixed(2)}deg)`); }); }, () => held(focus));
 
-// Last Lantern: you only see what the lamp reaches
-const cave = $('#lantern'), lamp = $('.lantern-lamp'), seen = $('.lantern-lamp span'), halo = $('.lantern-light i'), embers = $('[data-embers]'), sparks = weather(embers); sparks.set('warehouse'); let lx = 0.68, ly = 0.48, hand = null;
-cave.addEventListener('pointermove', (e) => { if (e.pointerType !== 'touch') { const r = cave.getBoundingClientRect(); hand = [(e.clientX - r.left) / r.width, (e.clientY - r.top) / r.height]; } }); cave.addEventListener('pointerleave', () => { hand = null; });
-let tall = 0; const sceneTall = () => tall || (tall = cave.offsetHeight); addEventListener('resize', () => { tall = 0; });
-scene(cave, (p, dt) => { const t = state.time, n = small.matches, home = n ? [0.52 + Math.sin(t * 0.5) * 0.2, 0.26 + Math.sin(t * 0.8) * 0.04] : [0.68 + Math.sin(t * 0.45) * 0.1, 0.47 + Math.sin(t * 0.7) * 0.09], to = hand && !state.paused ? hand : home, k = Math.min(1, dt * 4); lx += (to[0] - lx) * k; ly += (to[1] - ly) * k; const [W] = view(), h = sceneTall(), x = (lx * W).toFixed(1), y = ly * h, mid = h * (n ? 0.27 : 0.5); put(lamp, 'transform', `translate3d(${x}px, ${y.toFixed(1)}px, 0)`); put(seen, 'transform', `translate3d(${-x}px, ${(mid - y).toFixed(1)}px, 0)`); put(halo, 'transform', `translate3d(${x}px, ${y.toFixed(1)}px, 0) scale(${(1 + Math.sin(t * 7) * 0.02 + Math.sin(t * 11.3) * 0.015).toFixed(3)})`); fit(embers, 0.7); sparks.draw(dt, 0.4, state.px); }, () => held(cave));
 
 // One scroll goes to the next project
 magnet(() => { stick(); return [{ y: 0, el: intro }, ...stack.flatMap((s, i) => flat(s, lies[i][0])), ...flat(about)]; });
